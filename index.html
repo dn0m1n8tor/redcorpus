@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redcorpus · AI security and offensive security services</title>
+<meta name="description" content="Redcorpus is a security services firm that leads with AI: LLM application, agent, MCP and ML security assessments, plus web, mobile, cloud, code review, DevSecOps, product, IoT, red team and SOC services. Fixed scope, published starting rates, retest included.">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23121114'/%3E%3Cpath fill='%23fff' d='M146.35 79.95A59 59 0 1 1 110.77 52.15L105.96 69.49A41 41 0 1 0 130.68 88.81Z'/%3E%3Cpath fill='%23E10600' d='M123.32 26.74A87 87 0 0 1 167.96 61.62L152.87 71.42A69 69 0 0 0 117.46 43.76Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b; --bg2:#0f0f12; --bg3:#151519; --bg4:#1c1c21;
+  --fg:#f4f2ee; --fg2:#b6b3ad; --fg3:#807d78; --fg4:#55534f;
+  --line:rgba(244,242,238,.08); --line2:rgba(244,242,238,.14); --line3:rgba(244,242,238,.28);
+  --red:#e10600; --red-hi:#ff3b2f; --red-soft:rgba(225,6,0,.14);
+  --paper:#f1ede6; --pink:#111016; --pmute:#6f6a62; --pline:rgba(17,16,22,.13);
+  --sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace; --serif:"Instrument Serif",Georgia,serif;
+  --w:1280px; --g:48px; --ease:cubic-bezier(.2,.7,.2,1); --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px;border-radius:4px}
+.on-red :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:16px;top:-60px;background:var(--fg);color:#000;padding:10px 14px;z-index:100;font-weight:600;border-radius:6px}
+.skip:focus{top:16px}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+.mono{font-family:var(--mono)}
+h1,h2,h3,h4{font-weight:500;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px);max-width:18ch}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--fg2)}
+.lede{color:var(--fg2);font-size:18px;line-height:1.55;max-width:520px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.eyebrow b{color:var(--red-hi);font-weight:500}
+.eyebrow::before{content:"";width:6px;height:6px;background:var(--red);border-radius:50%;box-shadow:0 0 12px var(--red)}
+.sec{padding:150px 0;position:relative}
+.shead{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;margin-bottom:64px}
+.shead h2{margin-top:26px}
+.shead .lede{justify-self:end}
+.caption{font:400 12px/1.6 var(--mono);color:var(--fg4);margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;font:500 15px/1 var(--sans);letter-spacing:-.01em;border:1px solid transparent;border-radius:10px;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease),box-shadow .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 0 rgba(225,6,0,0)}.btn-red:hover{background:var(--red-hi);box-shadow:0 10px 40px -8px rgba(225,6,0,.7)}
+.btn-fg{background:var(--fg);color:var(--bg)}.btn-fg:hover{background:#fff}
+.btn-line{border-color:var(--line3);color:var(--fg);background:rgba(9,9,11,.5);backdrop-filter:blur(8px)}.btn-line:hover{border-color:var(--fg)}
+.btn-white{background:#fff;color:var(--red)}.btn-white:hover{background:#fff3f1}
+.btn-wline{border-color:rgba(255,255,255,.5);color:#fff}.btn-wline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn .ar{width:14px;height:14px;transition:transform .25s var(--ease)}.btn:hover .ar{transform:translateX(3px)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .14em 0;margin:0 -.06em -.14em 0}
+.w>span{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease)}
+.split.in .w>span{transform:none}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;height:68px;display:flex;align-items:center;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
+.nav.scrolled{background:rgba(9,9,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px}
+.logo svg{height:15px;width:90px;color:var(--fg)}
+.nav-links{display:flex;gap:4px;margin-left:36px}
+.nav-links a{padding:8px 12px;font-size:14.5px;color:var(--fg2);transition:color .2s;border-radius:8px}
+.nav-links a:hover{color:var(--fg)}
+.nav .btn{height:38px;padding:0 16px;font-size:14px;margin-left:auto}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line2);align-items:center;justify-content:center;border-radius:10px}
+.burger span{display:block;width:16px;height:1.5px;background:var(--fg);box-shadow:0 -5px 0 var(--fg),0 5px 0 var(--fg)}
+.mobile{display:none}
+.nav.open{background:var(--bg)}
+.nav.open .mobile{display:block;position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 24px}
+.mobile a{display:block;padding:14px 0;font-size:22px;letter-spacing:-.03em;border-bottom:1px solid var(--line)}
+.mobile .btn{display:flex;margin-top:18px;font-size:15px;border-bottom:0;padding:0 20px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:104px 0 clamp(340px,43vh,440px);overflow:hidden;isolation:isolate;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse 70% 46% at 50% 100%,rgba(225,6,0,.2),transparent 70%),radial-gradient(ellipse 50% 40% at 50% 0%,rgba(244,242,238,.06),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(244,242,238,.13) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 30%,#000 70%,transparent 100%)}
+#graph{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pill{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px 0 12px;border:1px solid var(--line2);border-radius:99px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);background:rgba(9,9,11,.6);backdrop-filter:blur(8px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(225,6,0,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}
+.hero h1{font-size:clamp(40px,5.7vw,86px);letter-spacing:-.05em;line-height:.98;margin:26px auto 0;max-width:none}
+.hero h1 em{display:block;color:var(--fg3)}
+.hero .lede{margin:22px auto 0;max-width:900px}
+.hero-cta{display:flex;gap:12px;margin-top:30px;justify-content:center;flex-wrap:wrap}
+.hero-copy{transform:translateY(calc(var(--sp,0)*-70px));opacity:calc(1 - var(--sp,0)*1.5)}
+.legend{position:absolute;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--g);font:400 11px/1 var(--mono);color:var(--fg4);letter-spacing:.06em;text-align:left}
+.hud{display:flex;gap:22px;align-items:center;font-variant-numeric:tabular-nums}
+.hud b{font-weight:500;color:var(--fg2);margin-left:6px}
+.hud b.r{color:var(--red-hi)}
+.pause{width:30px;height:30px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--fg2);background:rgba(9,9,11,.6);transition:border-color .2s,color .2s}
+.pause:hover{border-color:var(--fg);color:var(--fg)}
+.pause svg{width:10px;height:10px}
+/* the red thread between hero and finding */
+.thread{position:relative;height:300px;display:grid;justify-items:center;align-content:end}
+.thread::before{content:"";position:absolute;left:50%;top:0;bottom:44px;width:1px;background:var(--line2)}
+.thread i{position:absolute;left:50%;top:0;width:2px;margin-left:-.5px;height:calc((100% - 44px)*var(--tp,0));background:linear-gradient(180deg,transparent,var(--red) 30%,var(--red-hi));box-shadow:0 0 14px var(--red)}
+.thread i::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 16px 4px var(--red-hi)}
+.thread .chip{position:relative;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:99px;background:var(--bg2);font:400 13px/1 var(--mono);color:var(--fg3);transition:border-color .5s,color .5s,box-shadow .5s}
+.thread .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fg4);transition:background .5s,box-shadow .5s}
+.thread .chip b{font-weight:500;color:var(--fg2);transition:color .5s}
+.thread.hit .chip{border-color:var(--red);color:var(--fg2);box-shadow:0 0 50px -6px rgba(225,6,0,.7)}
+.thread.hit .chip::before{background:var(--red-hi);box-shadow:0 0 12px var(--red)}
+.thread.hit .chip b{color:#fff}
+
+/* marquee + facts */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 60s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{font:400 13px/1 var(--mono);color:var(--fg3);letter-spacing:.04em;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq span::after{content:"";width:5px;height:5px;background:var(--fg4);transform:rotate(45deg)}
+.mq span.c{color:var(--fg)}.mq span.c::after{background:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.fact{padding:34px 28px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:500 11px/1 var(--mono);color:var(--red-hi);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.fact span{color:var(--fg2);font-size:15.5px;line-height:1.45;display:block;max-width:24ch}
+
+/* scrolly path */
+.scrolly{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
+.stage{position:sticky;top:104px}
+.term{border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,var(--bg3),var(--bg2));overflow:hidden;box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4)}
+.term-h{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font:400 12px/1 var(--mono);color:var(--fg3)}
+.term-h .dots{display:flex;gap:6px}.term-h .dots i{width:9px;height:9px;border-radius:50%;background:var(--bg4);border:1px solid var(--line2)}
+.term-h .live{margin-left:auto;color:var(--red-hi);display:flex;align-items:center;gap:7px;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.term-h .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);animation:ping 2s infinite}
+.trace{list-style:none;padding:10px 0;position:relative}
+.trace::before{content:"";position:absolute;left:31px;top:30px;bottom:30px;width:1px;background:var(--line2)}
+.trace::after{content:"";position:absolute;left:31px;top:30px;width:1px;height:calc((100% - 60px)*var(--p,0));background:var(--red);box-shadow:0 0 12px var(--red);transition:height .7s var(--ease)}
+.tr{display:grid;grid-template-columns:28px 1fr auto;gap:4px 16px;padding:13px 20px 13px 18px;align-items:baseline;opacity:.28;transition:opacity .5s,background .5s;position:relative}
+.tr .tn{width:27px;height:27px;border-radius:50%;border:1px solid var(--line3);background:var(--bg2);display:grid;place-items:center;font:500 10px/1 var(--mono);color:var(--fg3);position:relative;z-index:1;transition:all .4s;align-self:center}
+.tr code{font:400 13px/1.5 var(--mono);color:var(--fg);overflow-wrap:anywhere}
+.tr code s{text-decoration:none;color:var(--fg3)}
+.tr em{font:400 12px/1.5 var(--mono);font-style:normal;color:var(--fg3);white-space:nowrap}
+.tr small{grid-column:2/-1;font:400 12px/1.5 var(--mono);color:var(--red-hi);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .5s}
+.tr.on{opacity:1}
+.tr.on .tn{background:var(--red);border-color:var(--red);color:#fff}
+.tr.cur{background:linear-gradient(90deg,var(--red-soft),transparent 80%)}
+.tr.cur .tn{box-shadow:0 0 0 5px var(--red-soft),0 0 24px var(--red)}
+.tr.cur small{max-height:60px;opacity:1}
+.verdict{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px;background:var(--red);color:#fff;max-height:0;padding-block:0;overflow:hidden;transition:max-height .7s var(--ease),padding .7s var(--ease)}
+.verdict.on{max-height:140px;padding-block:20px}
+.verdict .t{font-size:24px;line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.verdict .t em{font-family:var(--serif);font-style:italic;font-weight:400;opacity:.9}
+.verdict .s{font:500 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.verdict .s b{display:block;font:500 40px/1 var(--sans);letter-spacing:-.04em}
+.psteps{padding:8vh 0 18vh}
+.pstep{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.pstep.on{opacity:1}
+.pstep .n{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--red-hi)}
+.pstep h3{font-size:clamp(30px,3.2vw,44px);margin-top:18px}
+.pstep h3 small{display:block;font:400 12.5px/1.5 var(--mono);letter-spacing:0;color:var(--fg3);margin-top:12px}
+.pstep p{color:var(--fg2);font-size:17px;line-height:1.55;margin-top:18px;max-width:44ch}
+.pstep .ctl{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font:400 12.5px/1.6 var(--mono);color:var(--fg3);max-width:44ch}
+.pstep .ctl b{display:block;font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg4);margin-bottom:4px}
+.pstep .ctl span{color:var(--red-hi)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:36px 28px 0;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font-size:clamp(72px,9vw,136px);font-weight:500;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.stat .n.z{color:var(--red-hi);text-shadow:0 0 60px rgba(225,6,0,.6)}
+.stat p{color:var(--fg3);font-size:14.5px;line-height:1.45;margin-top:14px;max-width:24ch}
+
+/* layers */
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.iso{position:relative;height:600px;display:grid;place-items:center}
+.iso::before{content:"";position:absolute;left:50%;bottom:40px;width:420px;height:160px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(225,6,0,.3),transparent 70%);filter:blur(20px)}
+.iso-in{width:280px;height:280px;position:relative;transform:translateY(120px) rotateX(58deg) rotateZ(-45deg);transform-style:preserve-3d}
+.plate{position:absolute;inset:0;border:1px solid rgba(244,242,238,.24);border-radius:16px;background:linear-gradient(135deg,rgba(244,242,238,.13),rgba(244,242,238,.02)),rgba(15,15,18,.86);transform:translateZ(calc(var(--z)*1px + var(--lift,0px)));transition:transform .8s var(--ease),background .4s,border-color .4s,box-shadow .5s;cursor:pointer}
+.plate::before{content:"";position:absolute;inset:0;border-radius:16px;background-image:linear-gradient(rgba(244,242,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,238,.07) 1px,transparent 1px);background-size:35px 35px;background-position:-1px -1px}
+.plate b{position:absolute;left:16px;bottom:10px;font:500 22px/1 var(--mono);color:var(--fg3);transition:color .3s}
+.plate i{position:absolute;width:11px;height:11px;border-radius:50%;background:rgba(244,242,238,.3);transition:background .3s,box-shadow .3s}
+.plate i.c{background:var(--red-hi);box-shadow:0 0 12px var(--red)}
+.plate:hover{border-color:rgba(244,242,238,.6)}
+.plate.on{background:linear-gradient(135deg,#ff4a3f,#c00500);border-color:#ff8a82;box-shadow:0 0 90px rgba(225,6,0,.6)}
+.plate.on b{color:#fff}.plate.on i{background:rgba(255,255,255,.35)}.plate.on i.c{background:#fff;box-shadow:0 0 14px #fff}
+.lrows{border-top:1px solid var(--line)}
+.lrow{border-bottom:1px solid var(--line)}
+.lrow .ct{white-space:nowrap}
+.lrow>button{display:grid;grid-template-columns:44px 1fr 160px;gap:16px;align-items:center;width:100%;padding:20px 0}
+.lrow .i{font:500 12px/1 var(--mono);color:var(--fg4);transition:color .3s}
+.lrow .nm{font-size:24px;letter-spacing:-.03em;font-weight:500;color:var(--fg2);transition:color .3s}
+.lrow .ct{font:400 11.5px/1 var(--mono);color:var(--fg3);display:grid;gap:8px;text-align:right}
+.lrow .ct u{display:block;height:2px;background:var(--line2);position:relative;text-decoration:none}
+.lrow .ct u::after{content:"";position:absolute;left:0;top:0;height:100%;width:calc(var(--p)*100%);background:var(--red)}
+.lrow.on .i{color:var(--red-hi)}.lrow.on .nm,.lrow>button:hover .nm{color:var(--fg)}
+.lbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.lrow.on .lbody{grid-template-rows:1fr}
+.lbody>div{overflow:hidden;padding-left:60px}
+.lbody p{color:var(--fg2);font-size:15.5px;line-height:1.55;max-width:52ch}
+.lbody ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.lbody li{padding:0 10px;height:27px;line-height:25px;border:1px solid var(--line2);border-radius:99px;font:400 12px/25px var(--mono);color:var(--fg2)}
+.lbody li.c{border-color:var(--red);color:#fff;background:var(--red)}
+
+/* exhibit */
+.exhibit{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:120px;align-items:center}
+.exhibit>*{min-width:0}
+.code{border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);padding:26px;font:400 13.5px/1.9 var(--mono);color:var(--fg2);margin-top:24px}
+.code .l{display:grid;grid-template-columns:20px 1fr;gap:14px;white-space:pre-wrap;word-break:break-word}
+.code .l>i{color:var(--fg4);font-style:normal;text-align:right}
+.code .k{color:var(--fg)}
+.code .hl{border-bottom:1px solid var(--red);padding:1px 2px;border-radius:3px;transition:background .3s,color .3s;cursor:default}
+.code .hl.on{background:var(--red);color:#fff}
+.anno{display:grid}
+.anno>div{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:20px 16px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .3s;cursor:default}
+.anno>div.on{background:var(--bg3)}
+.anno i{width:26px;height:26px;border-radius:50%;border:1px solid var(--red);color:var(--red-hi);display:grid;place-items:center;font:500 11px/1 var(--mono);font-style:normal;transition:all .3s}
+.anno>div.on i{background:var(--red);color:#fff}
+.anno b{display:block;font-size:19px;letter-spacing:-.025em;font-weight:500;margin-bottom:5px;line-height:1.2}
+.anno p{color:var(--fg2);font-size:14.5px;line-height:1.5}
+
+/* rates */
+.tabs{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);margin-bottom:28px;max-width:100%}
+.tabs button{height:42px;padding:0 18px;border-radius:9px;font-size:14.5px;font-weight:500;color:var(--fg3);transition:all .3s;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cards[hidden]{display:none}
+.card{position:relative;padding:26px 24px 24px;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);display:flex;flex-direction:column;min-height:430px;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(225,6,0,.22),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{border-color:var(--line3);transform:translateY(-4px)}.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card.feat{border-color:rgba(225,6,0,.6);background:linear-gradient(180deg,rgba(225,6,0,.12),var(--bg2) 60%)}
+.card .top{display:flex;justify-content:space-between;align-items:center;min-height:24px;font:400 12px/1 var(--mono);color:var(--fg3)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid var(--line2);border-radius:99px;font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg2);white-space:nowrap}
+.tag.red{background:var(--red);border-color:var(--red);color:#fff}
+.card h3{font-size:25px;letter-spacing:-.035em;line-height:1.08;margin-top:22px}
+.card p{font-size:14.5px;line-height:1.5;color:var(--fg2);margin-top:12px}
+.card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:5px}
+.card li{font:400 11px/22px var(--mono);color:var(--fg3);border:1px solid var(--line);padding:0 8px;border-radius:99px}
+.card .pr{margin-top:auto;padding-top:26px;display:flex;align-items:baseline;gap:10px}
+.card .pr b{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.card .pr .v{font-size:46px;font-weight:500;line-height:1;letter-spacing:-.05em}
+.rnotes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.rnotes div{padding:26px 28px 0 0}
+.rnotes div+div{border-left:1px solid var(--line);padding-left:28px}
+.rnotes b{display:block;font-size:19px;letter-spacing:-.025em;font-weight:500;margin-bottom:8px}
+.rnotes p{font-size:14.5px;line-height:1.5;color:var(--fg2)}
+
+/* worksheet */
+.ws{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:start}
+.qs{display:grid;border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:24px 1fr auto;gap:18px;align-items:start;padding:22px 12px 22px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s,padding .3s var(--ease)}
+.q:hover{background:linear-gradient(90deg,transparent,var(--bg2))}
+.q:has(input:checked){background:linear-gradient(90deg,var(--red-soft),transparent);padding-left:14px}
+.q input{appearance:none;width:22px;height:22px;border:1.5px solid var(--line3);margin-top:2px;position:relative;cursor:pointer;border-radius:6px;transition:background .2s,border-color .2s}
+.q input:checked{background:var(--red);border-color:var(--red)}
+.q input:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.q b{display:block;font-size:19px;letter-spacing:-.025em;font-weight:500;line-height:1.25}
+.q small{display:block;color:var(--fg3);font-size:14px;margin-top:6px;line-height:1.45}
+.ws-out{position:sticky;top:104px;border:1px solid var(--line2);border-radius:var(--r);padding:28px;background:linear-gradient(180deg,var(--bg3),var(--bg2))}
+.gauge{position:relative;width:190px;height:190px;margin:22px auto 6px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:8;stroke:var(--line2)}
+.gauge circle+circle{stroke:var(--red);stroke-linecap:round;stroke-dasharray:502.65;stroke-dashoffset:502.65;transition:stroke-dashoffset .8s var(--ease);filter:drop-shadow(0 0 8px var(--red))}
+.gauge div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge b{font-size:68px;font-weight:500;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.gauge span{font:400 12px/1 var(--mono);color:var(--fg3);margin-top:8px}
+.ws-out p{color:var(--fg2);font-size:14.5px;margin-top:16px;line-height:1.5;min-height:66px}
+.ws-out .rec{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.ws-out .rec b{display:block;font:500 11px/1 var(--mono);color:var(--fg3);letter-spacing:.1em;text-transform:uppercase}
+.ws-out .rec span{display:block;font-size:23px;letter-spacing:-.03em;font-weight:500;line-height:1.15;margin-top:10px;min-height:52px}
+.ws-out .btn{margin-top:18px;width:100%}
+.ws-out .clr{margin-top:4px;color:var(--fg3);font-size:13.5px;height:38px}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mstep{padding:26px 26px 30px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);position:relative;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.mstep:hover{border-color:var(--line3);transform:translateY(-4px)}
+.mstep .n{font:500 78px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line3);transition:color .4s,-webkit-text-stroke-color .4s}
+.mstep:hover .n{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.mstep h3{font-size:23px;letter-spacing:-.03em;line-height:1.12;margin-top:34px}
+.mstep p{color:var(--fg2);font-size:14.5px;line-height:1.5;margin-top:10px}
+.tl{margin-top:72px}
+.tl .hd{display:flex;justify-content:space-between;font:400 12px/1.5 var(--mono);color:var(--fg3);flex-wrap:wrap;gap:8px}
+.tl .hd b{color:var(--fg);font-weight:500}
+.tl .bar{position:relative;height:1px;background:var(--line2);margin:30px 0 0}
+.tl .bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--red-hi));box-shadow:0 0 16px var(--red);transition:width 2.6s var(--ease)}
+.tl.in .bar i{width:100%}
+.tl .marks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tl .mk{padding-top:22px;position:relative}
+.tl .mk::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--red)}
+.tl .mk b{display:block;font:500 11px/1 var(--mono);color:var(--red-hi);letter-spacing:.08em}
+.tl .mk span{display:block;font-size:19px;letter-spacing:-.025em;font-weight:500;line-height:1.15;margin-top:10px}
+.tl .mk small{display:block;color:var(--fg3);font-size:13px;margin-top:5px;line-height:1.4}
+
+/* paper */
+.paper{background:var(--paper);color:var(--pink);border-radius:36px 36px 0 0}
+.paper+.paper{border-radius:0}
+.paper .eyebrow{color:var(--pmute)}.paper .eyebrow b{color:var(--red)}
+.paper h2 em{color:var(--pmute)}
+.paper .lede{color:#3d3a42}
+.paper .caption{color:var(--pmute)}
+.deliv{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.deliv>*{min-width:0}
+.deliv h2{margin-top:26px}
+.dl{list-style:none;margin-top:32px;border-top:1px solid var(--pline)}
+.dl li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--pline);font-size:15.5px;line-height:1.45;color:#3d3a42}
+.dl li i{font:500 11px/22px var(--mono);font-style:normal;color:var(--red)}
+.dl li b{color:var(--pink);font-weight:600}
+.tilt{perspective:1400px}
+.page{position:relative;background:#fff;color:#141318;padding:40px 44px 0;height:700px;overflow:hidden;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 50px 90px -40px rgba(20,19,24,.5);transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-7deg));transition:transform .5s var(--ease)}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.page .ph{display:flex;justify-content:space-between;gap:12px;font:400 10.5px/1.4 var(--mono);color:#8a8790;border-bottom:1px solid #e4e1db;padding-bottom:12px}
+.page .sev{display:flex;align-items:center;gap:10px;margin-top:24px;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--red)}
+.page .sev i{width:9px;height:9px;background:var(--red);border-radius:50%}
+.page .sev span{color:#8a8790;margin-left:auto}
+.page h4{font-size:29px;line-height:1.08;letter-spacing:-.035em;margin-top:14px}
+.page .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:20px;border-top:1px solid #e4e1db;border-bottom:1px solid #e4e1db;padding:14px 0}
+.page .meta b{display:block;font:500 10px/1 var(--mono);color:#8a8790;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.page .meta span{font:400 11.5px/1.4 var(--mono);overflow-wrap:anywhere}
+.page h5{font:500 11px/1 var(--mono);margin-top:20px;letter-spacing:.1em;text-transform:uppercase;color:#4a4850}
+.page p,.page ol{font-size:13px;line-height:1.6;color:#2a2830;margin-top:6px}
+.page ol{margin-left:18px}
+.page .mark{background:#ffe3e1;box-shadow:-2px 0 0 #ffe3e1,2px 0 0 #ffe3e1}
+.page .stamp{position:absolute;right:44px;bottom:176px;z-index:1;background:rgba(255,255,255,.85);transform:rotate(-7deg) scale(1.6);border:2px solid var(--red);border-radius:4px;color:var(--red);font:500 11px/1 var(--mono);letter-spacing:.16em;padding:7px 10px;opacity:0;transition:opacity .3s .9s,transform .5s .9s cubic-bezier(.3,1.6,.5,1)}
+.in .page .stamp{opacity:.9;transform:rotate(-7deg) scale(1)}
+.notesg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hn{padding:26px 26px 28px;border:1px solid var(--pline);border-radius:var(--r);background:rgba(255,255,255,.5);transition:background .3s,transform .4s var(--ease)}
+.hn:hover{background:#fff;transform:translateY(-4px)}
+.hn i{font:500 11px/1 var(--mono);font-style:normal;color:var(--pmute);letter-spacing:.08em}
+.hn b{display:block;font-size:23px;letter-spacing:-.03em;font-weight:500;line-height:1.12;margin-top:30px}
+.hn p{color:#3d3a42;font-size:14.5px;line-height:1.5;margin-top:10px}
+.hn.warn{background:var(--red);border-color:var(--red);color:#fff}.hn.warn i,.hn.warn p{color:rgba(255,255,255,.88)}.hn.warn:hover{background:var(--red-hi)}
+.hn.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:end}
+.hn.wide b{margin-top:30px}
+
+/* coverage */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.zone{padding:24px 26px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.zone .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.zone .top b{font-size:19px;letter-spacing:-.025em;font-weight:500}
+.zone .top span{font:400 11.5px/1 var(--mono);color:var(--fg3)}
+.zone .time{font-size:60px;font-weight:500;line-height:1;letter-spacing:-.05em;margin-top:20px;font-variant-numeric:tabular-nums}
+.zone .time small{font:400 13px/1 var(--mono);color:var(--fg3);letter-spacing:0;margin-left:10px}
+.zone p{color:var(--fg2);font-size:14px;line-height:1.45;margin-top:12px;min-height:40px}
+.zone .ob{position:relative;height:6px;border-radius:3px;background:var(--line);margin-top:18px}
+.zone .ob i{position:absolute;top:0;height:100%;background:var(--red);border-radius:3px}
+.zone .ob em{position:absolute;top:-5px;width:2px;height:16px;background:#fff;box-shadow:0 0 8px #fff}
+.zone .ol{display:flex;justify-content:space-between;font:400 10px/1 var(--mono);color:var(--fg4);margin-top:8px}
+
+/* faq */
+.faqg{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faqg .shead{display:block;margin:0;position:sticky;top:104px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:grid;grid-template-columns:1fr 30px;gap:24px;align-items:center;padding:24px 0;cursor:pointer;font-size:21px;letter-spacing:-.03em;font-weight:500;line-height:1.2;transition:color .2s}
+.faq summary:hover{color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.pm{width:30px;height:30px;border:1px solid var(--line2);position:relative;border-radius:50%;transition:background .3s,border-color .3s}
+.pm::before,.pm::after{content:"";position:absolute;left:9px;top:14px;width:10px;height:1.5px;background:var(--fg);transition:transform .3s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+details[open] .pm{background:var(--red);border-color:var(--red)}details[open] .pm::after{transform:rotate(0)}
+.faq .a{padding:0 54px 26px 0;color:var(--fg2);font-size:16px;line-height:1.6}
+.faq .a p+p{margin-top:10px}
+
+/* cta */
+.red{background:var(--red);color:#fff;border-radius:36px 36px 0 0;overflow:hidden;isolation:isolate}
+.red::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 100% 0%,#000,transparent);mask-image:radial-gradient(ellipse 60% 70% at 100% 0%,#000,transparent)}
+.red .eyebrow{color:rgba(255,255,255,.8)}.red .eyebrow b{color:#fff}.red .eyebrow::before{background:#fff;box-shadow:none}
+.red h2 em{color:rgba(255,255,255,.75)}
+.red .lede{color:rgba(255,255,255,.88)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.cta h2{font-size:clamp(44px,6vw,88px);margin-top:26px}
+.contact{margin-top:40px;display:grid;gap:18px;font-size:15px;border-top:1px solid rgba(255,255,255,.4);padding-top:26px}
+.contact b{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:7px}
+.contact a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.5)}
+.contact small{opacity:.85;font-size:13.5px}
+.phd{display:inline-block;border:1px dashed rgba(255,255,255,.6);border-radius:4px;padding:0 6px;font:400 12px/20px var(--mono)}
+form{display:grid;gap:14px;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:30px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.fl{display:grid;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.08em}
+.inp{height:50px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.4);padding:0 14px;color:#fff;font:400 16px var(--sans);width:100%;border-radius:10px;transition:border-color .2s,background .2s}
+.inp:focus{outline:0;border-color:#fff;background:rgba(0,0,0,.26)}
+textarea.inp{height:130px;padding:12px 14px;resize:vertical}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 21px) 22px,calc(100% - 16px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+select.inp option{color:#111}
+.fmsg{font:400 12.5px/1.5 var(--mono);opacity:.9;min-height:20px}
+.fmsg.err{opacity:1;text-decoration:underline}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ready{display:none;gap:10px;flex-wrap:wrap}.ready.show{display:flex}
+
+/* footer */
+footer{padding:72px 0 0;background:var(--bg);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.fgrid b{display:block;font:500 11px/1 var(--mono);color:var(--fg3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.fgrid a,.fgrid span{display:block;color:var(--fg2);font-size:14.5px;padding:4px 0}
+.fgrid a:hover{color:var(--fg)}
+.phd2{display:inline-block!important;border:1px dashed var(--line3);border-radius:4px;padding:0 6px!important;font:400 12px/20px var(--mono)!important;color:var(--fg3)!important}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font:400 12px/1.5 var(--mono);color:var(--fg4)}
+.giant{margin:40px auto -3.2vw;width:100%;color:var(--bg3);padding:0 var(--g)}
+.giant svg{width:100%;height:auto}
+
+/* ================= v3 services ================= */
+.smap-sec{padding:84px 0 0}
+.smap-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.smap-h p{color:var(--fg3);font-size:15.5px;max-width:46ch}
+.smap-g{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.smc{padding:0 0 16px;border-left:1px solid var(--line2);min-width:0}
+.smc:first-child{border-left:0}
+.smc h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);padding:0 26px;border-bottom:1px solid var(--line2);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:62px}
+.smc a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 26px;font-size:17px;line-height:1.25;letter-spacing:-.02em;color:var(--fg2);transition:color .2s,background .2s,padding .3s var(--ease)}
+.smc a::after{content:"\2192";color:var(--red-hi);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .3s var(--ease)}
+.smc a:hover{color:var(--fg);background:rgba(244,242,238,.05);padding-left:34px}
+.smc a:hover::after{opacity:1;transform:none}
+.smc.ai{background:linear-gradient(180deg,rgba(225,6,0,.15),transparent 75%)}
+.smc.ai h3,.smc.ai a{color:var(--fg)}
+.nav-links{align-items:center}
+.has-mega{display:inline-flex;align-items:center;height:68px}
+.has-mega>a::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg) translateY(-3px);margin-left:9px;opacity:.6}
+.mega{position:absolute;left:0;right:0;top:68px;padding:14px 0 26px;background:rgba(9,9,11,.97);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .35s var(--ease),visibility .25s}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.nav .mega .wrap{display:block}
+.mega .smc a{font-size:15.5px;padding:9px 26px;border-radius:0}
+.mega .smc a:hover{padding-left:34px}
+.cards.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.s3 .card{min-height:340px}
+.card.wide{grid-column:span 2}
+.card>h3:first-child{margin-top:4px}
+.card.wide h3{font-size:34px}
+.card.wide p{font-size:16px;max-width:62ch}
+.card .go{margin-top:auto;padding-top:26px;font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);display:inline-flex;gap:8px;align-items:center;align-self:flex-start;transition:color .2s}
+.card .go span{transition:transform .3s var(--ease)}
+.card:hover .go{color:var(--red-hi)}.card:hover .go span{transform:translateX(5px)}
+.rhead{margin:104px 0 30px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.rhead h3{font-size:clamp(30px,3.4vw,46px);margin-top:20px}
+.rhead p{color:var(--fg2);font-size:16px;line-height:1.5;max-width:44ch}
+.rlist{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--line)}
+.rrow{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease),background .3s}
+.rrow:hover{padding-left:12px;background:linear-gradient(90deg,var(--red-soft),transparent)}
+.rrow b{font-size:18px;font-weight:500;letter-spacing:-.025em}
+.rrow span{font:400 12px/1 var(--mono);color:var(--fg3);white-space:nowrap}
+.rrow em{font-style:normal;font-size:25px;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:118px;text-align:right}
+.rrow em small{font:500 10px/1 var(--mono);letter-spacing:.1em;color:var(--fg3);margin-right:8px;text-transform:uppercase}
+.rrow em.q{font:400 12.5px/1.3 var(--mono);letter-spacing:0;color:var(--red-hi);min-width:0;white-space:nowrap}
+@media (max-width:1080px){
+  .smap-g{grid-template-columns:1fr 1fr}.smc:nth-child(3){border-left:0}.smc:nth-child(n+3){border-top:1px solid var(--line2)}
+  .cards.s3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rlist{grid-template-columns:1fr}
+  .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
+}
+@media (max-width:640px){
+  .smap-sec{padding-top:64px}
+  .smap-g{grid-template-columns:1fr}.smc{border-left:0}.smc+.smc{border-top:1px solid var(--line2)}
+  .cards.s3{grid-template-columns:1fr}.card.wide{grid-column:auto}.card.wide h3{font-size:26px}.cards.s3 .card{min-height:0}
+  .tabs button{flex:none!important;padding:0 14px!important}
+  .rrow{grid-template-columns:1fr auto;gap:6px 14px}.rrow span{grid-row:2}.rrow em{grid-row:1/3;grid-column:2;align-self:center;min-width:0;font-size:22px}
+  .rhead{margin-top:72px}
+}
+
+/* ================= plain-English explainer ================= */
+.story{display:inline-flex;align-items:center;gap:14px;margin-top:26px;min-height:42px;padding:8px 20px 8px 8px;border:1px solid var(--line2);border-radius:99px;background:rgba(9,9,11,.72);backdrop-filter:blur(8px);font-size:15.5px;line-height:1.3;color:var(--fg);text-align:left;max-width:100%}
+.story b{flex:none;display:inline-grid;place-items:center;min-width:64px;height:26px;padding:0 10px;border-radius:99px;background:var(--red);color:#fff;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:background .3s}
+.story.idle b{background:var(--bg4);color:var(--fg2)}
+.story span{transition:opacity .25s,transform .35s var(--ease)}
+.story.sw span{opacity:0;transform:translateY(6px)}
+.hero .story{animation:pillIn .9s 2s var(--ease) both}
+.setup{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-16px 0 72px}
+.setup div{padding:24px 26px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.setup i{display:block;font:500 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--red-hi);margin-bottom:14px}
+.setup b{display:block;font-size:21px;font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.setup p{color:var(--fg2);font-size:15.5px;line-height:1.5}
+@media (max-width:1080px){.setup{grid-template-columns:1fr;margin-bottom:48px}}
+@media (max-width:640px){.story{font-size:14px;border-radius:18px;padding:8px 14px 8px 8px;gap:10px}.story b{min-width:52px}}
+
+/* ================= v2 motion layer ================= */
+/* boot */
+#boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:22px;pointer-events:none;animation:bootOut .8s 1.25s var(--ease) forwards}
+#boot svg{width:74px;height:74px}
+#boot path{fill:none;stroke-width:18;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s .1s var(--ease) forwards}
+#boot path+path{animation-delay:.55s;animation-duration:.45s}
+#boot span{font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--fg3);text-transform:uppercase}
+#boot span::after{content:"";display:inline-block;width:7px;height:12px;background:var(--red);margin-left:8px;vertical-align:-2px;animation:blink .5s steps(2) infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes bootOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+#boot{clip-path:inset(0 0 0 0)}
+.hero .rv{transition-delay:1.75s}.hero .rv.d4{transition-delay:1.9s}
+.hero .pill{animation:pillIn .9s 1.2s var(--ease) both}
+@keyframes pillIn{from{opacity:0;transform:translateY(-14px) scale(.94)}}
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(255,59,47,.9);border-radius:50%;display:none;place-items:center;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s;opacity:0;mix-blend-mode:normal}
+#cur b{font:500 9.5px/1 var(--mono);letter-spacing:.1em;color:#fff;text-transform:uppercase;opacity:0;transition:opacity .2s;white-space:nowrap}
+#cur.on{opacity:1}
+#cur.act{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(225,6,0,.16)}
+#cur.lab{width:78px;height:78px;margin:-39px 0 0 -39px;background:rgba(225,6,0,.92);border-color:transparent}
+#cur.lab b{opacity:1}
+#cur.down{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(225,6,0,.5)}
+@media (hover:hover) and (pointer:fine){#cur{display:grid}}
+/* press feedback on every button */
+.btn:active{transform:scale(.96)!important;transition-duration:.08s}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:10px;height:10px;margin:-5px;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+.btn.rip::after{animation:rip .6s ease-out}
+@keyframes rip{from{opacity:.35;transform:scale(0)}to{opacity:0;transform:scale(30)}}
+/* marquee is now velocity-driven */
+.mq-t{animation:none;will-change:transform}
+/* hero interaction */
+.hero.grab{cursor:grab}.hero.grabbing{cursor:grabbing;user-select:none}.hero.pick{cursor:pointer}
+.legend>span b{color:var(--fg2);font-weight:500}
+.kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--line3);border-radius:4px;font:500 10px/1 var(--mono);color:var(--fg2);margin:0 2px}
+/* typed trace */
+.tr code{clip-path:inset(0 100% 0 0)}
+.tr.on code{clip-path:inset(0 -2% 0 0);transition:clip-path .75s steps(26)}
+.tr.cur code::after{content:"";display:inline-block;width:7px;height:14px;background:var(--red-hi);margin-left:6px;vertical-align:-2px;animation:blink .7s steps(2) infinite}
+/* layers react to scroll */
+.iso-in{transform:translateY(120px) rotateX(58deg) rotateZ(calc(-45deg + var(--rz,0deg)))}
+.plate{transform:translateZ(calc(var(--z)*1px*var(--spr,1) + var(--lift,0px)))}
+/* pinned horizontal method */
+.hpin{height:300vh;position:relative}
+.hstick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:68px}
+.hstick .shead{margin-bottom:40px}
+.htw{overflow:visible}
+.hpin .steps{display:flex;gap:14px;width:max-content;will-change:transform}
+.hpin .mstep{width:420px;flex:none;min-height:330px}
+.hprog{display:flex;align-items:center;gap:18px;margin-top:30px;font:400 11px/1 var(--mono);color:var(--fg3);letter-spacing:.08em;text-transform:uppercase}
+.hprog u{flex:1;height:1px;background:var(--line2);position:relative;text-decoration:none}
+.hprog u i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--red);box-shadow:0 0 12px var(--red);transform-origin:0 50%;transform:scaleX(var(--hp,0))}
+.hprog b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.mstep.act{border-color:rgba(225,6,0,.55)}
+.mstep.act .n{color:var(--red);-webkit-text-stroke-color:var(--red)}
+/* tilt cards */
+.rv.card,.rv.mstep,.rv.hn,.rv.zone{transition:opacity .9s var(--ease),transform .5s var(--ease),filter .9s var(--ease),border-color .3s,background .3s}
+/* red floods in */
+#contact{clip-path:circle(calc(var(--cr,1)*160vmax) at 50% 0)}
+/* section rail */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:4px;mix-blend-mode:difference}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:18px;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.rail a span{opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s var(--ease)}
+.rail a::after{content:"";width:14px;height:1.5px;background:#fff;opacity:.35;transition:width .3s var(--ease),opacity .3s}
+.rail a:hover span{opacity:1;transform:none}
+.rail a.on::after{width:30px;opacity:1}
+.rail a:hover::after{opacity:1}
+/* faq height animation (progressive) */
+:root{interpolate-size:allow-keywords}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .5s var(--ease),content-visibility .5s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+/* scroll cue */
+.cue{position:absolute;left:50%;bottom:58px;width:1px;height:38px;background:var(--line2);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:0;width:100%;height:40%;background:var(--red-hi);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+
+@media (max-width:1080px),(max-height:740px){
+  .hpin{height:auto}.hstick{position:static;height:auto;padding-top:0;overflow:visible}
+  .htw{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--g)*-1);padding:0 var(--g) 14px;scrollbar-width:none}
+  .htw::-webkit-scrollbar{display:none}
+  .hpin .steps{transform:none!important}
+  .hpin .mstep{width:min(78vw,380px);scroll-snap-align:center;min-height:300px}
+  .hprog u,.hprog span:first-child{display:none}.hprog{margin-top:14px}.hprog span:last-child{font-size:0}.hprog span:last-child::before{content:"← swipe →";font-size:11px}
+  .rail{display:none}
+}
+@media (max-width:1080px){
+  .nav-links,.nav>.wrap>.btn{display:none}.burger{display:flex}
+  .sec{padding:110px 0}
+  .shead{grid-template-columns:1fr;gap:22px;margin-bottom:48px}.shead .lede{justify-self:start}
+  .facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .scrolly{grid-template-columns:1fr;gap:0}.stage{top:76px;z-index:2}.term{box-shadow:0 30px 60px -10px #000}
+  .tr{padding-block:7px}.tr code{font-size:12px}.tr em{display:none}.tr.cur small{max-height:0;opacity:0}
+  .psteps{padding:6vh 0 4vh}.pstep{min-height:56vh;justify-content:flex-end;padding-bottom:6vh}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat{padding-bottom:30px}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .lay{grid-template-columns:1fr;gap:0}.iso{height:500px}
+  .exhibit{grid-template-columns:1fr;margin-top:80px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:380px}
+  .ws{grid-template-columns:1fr}.ws-out{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .deliv{grid-template-columns:1fr;gap:56px}
+  .notesg{grid-template-columns:1fr 1fr}.hn.wide{grid-column:span 2}
+  .zones{grid-template-columns:1fr 1fr}
+  .faqg{grid-template-columns:1fr;gap:40px}.faqg .shead{position:static}
+  .cta{grid-template-columns:1fr;gap:48px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--g:20px}
+  .sec{padding:84px 0}
+  .lede{font-size:16.5px}
+  .hero{padding:118px 0 330px}
+  .hero-cta .btn{width:100%}
+  .legend>span,.hud>span{display:none}.legend{justify-content:flex-end}
+  .thread{height:200px}.thread .chip{font-size:11.5px;padding:0 14px}
+  .facts{grid-template-columns:1fr}.fact{border-left:0;padding:20px 0}.fact+.fact{border-top:1px solid var(--line)}
+  .trace::before,.trace::after{left:27px}.tr{padding-left:14px;gap:2px 12px}
+  .verdict .t{font-size:18px}.verdict .s b{font-size:30px}
+  .stat{padding-inline:16px}.stat:nth-child(odd){padding-left:0}
+  .iso{height:400px;transform:scale(.78)}.iso-in{transform:translateY(110px) rotateX(58deg) rotateZ(-45deg)}
+  .lrow>button{grid-template-columns:30px 1fr 96px;gap:10px}.lrow .nm{font-size:20px}.lrow .ct{white-space:normal;line-height:1.4}.lbody>div{padding-left:0}
+  .code{padding:18px 14px;font-size:12px}
+  .tabs{display:flex}.tabs button{flex:1;padding:0 10px;font-size:13px}
+  .cards{grid-template-columns:1fr}.card{min-height:0}
+  .rnotes{grid-template-columns:1fr}.rnotes div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:26px}
+  .q{grid-template-columns:24px 1fr}.q .tag{grid-column:2;justify-self:start}
+  .steps{grid-template-columns:1fr}
+  .tl .marks{grid-template-columns:1fr 1fr}.tl .mk:nth-child(n+3){margin-top:10px}.tl .mk:nth-child(n+3)::before{display:none}
+  .paper,.red{border-radius:24px 24px 0 0}
+  .page{padding:24px 20px 0;height:600px;transform:none!important}.page h4{font-size:22px}.page .stamp{bottom:150px;right:14px}
+  .notesg{grid-template-columns:1fr}.hn.wide{grid-column:auto;display:block}
+  .zones{grid-template-columns:1fr}
+  .faq summary{font-size:19px}.faq .a{padding-right:0}
+  form{padding:20px}.f2{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.001s!important;transition-delay:0s!important}
+  .rv{opacity:1;transform:none;filter:none}.w>span{transform:none}
+  #boot,#cur,.cue{display:none!important}.tr code{clip-path:none}
+  .hpin{height:auto}.hstick{position:static;height:auto;padding-top:0}.hpin .steps{flex-wrap:wrap;width:auto;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="boot" aria-hidden="true"><svg viewBox="0 0 200 200"><path pathLength="1" stroke="#f4f2ee" d="M138.52 84.38A50 50 0 1 1 108.36 60.82"/><path pathLength="1" stroke="#E10600" d="M120.39 35.25A78 78 0 0 1 160.41 66.52"/></svg><span>Reading the corpus</span></div>
+<div id="cur" aria-hidden="true"><b></b></div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<div id="bar" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rc" viewBox="-10 -42 961.59 160"><g fill="currentColor"><g transform="translate(0 100)"><path d="M9.7 0V-100H51.9Q53.4 -100 55.9 -99.9Q58.3 -99.8 60.3 -99.4Q69.2 -98.1 75 -93.5Q80.7 -89 83.4 -82.2Q86.1 -75.3 86.1 -66.9Q86.1 -54.4 79.9 -45.5Q73.6 -36.5 60.3 -34.4L51.9 -33.9H28.6V0ZM66.1 0 46.4 -40.7 65.8 -44.4 87.5 0ZM28.6 -51.5H51.1Q52.6 -51.5 54.3 -51.7Q56 -51.8 57.5 -52.2Q61.3 -53.3 63.4 -55.7Q65.5 -58.2 66.3 -61.2Q67.1 -64.2 67.1 -66.9Q67.1 -69.7 66.3 -72.7Q65.5 -75.7 63.4 -78.2Q61.3 -80.6 57.5 -81.7Q56 -82.1 54.3 -82.2Q52.6 -82.4 51.1 -82.4H28.6Z"/><path d="M111.8 0V-100H177.1V-82.4H130.7V-61H168.7V-43.3H130.7V-17.6H177.1V0Z"/><path d="M202.7 0V-100H235.1Q236.3 -100 239.9 -99.9Q243.6 -99.9 247 -99.4Q259.1 -98 267.5 -91Q275.9 -84.1 280.3 -73.4Q284.7 -62.7 284.7 -50Q284.7 -37.3 280.3 -26.6Q275.9 -15.9 267.5 -9Q259.1 -2 247 -0.6Q243.6 -0.1 239.9 -0.1Q236.3 0 235.1 0ZM221.9 -17.8H235.1Q237 -17.8 240.2 -17.9Q243.3 -18 245.9 -18.5Q252.4 -19.8 256.6 -24.6Q260.7 -29.4 262.7 -36.1Q264.7 -42.8 264.7 -50Q264.7 -57.5 262.6 -64.2Q260.6 -71 256.4 -75.6Q252.2 -80.3 245.9 -81.5Q243.3 -82.1 240.2 -82.2Q237 -82.2 235.1 -82.2H221.9Z"/><path d="M353.2 2.1Q338.2 2.1 327.4 -4.4Q316.5 -11 310.6 -22.7Q304.8 -34.4 304.8 -50Q304.8 -65.6 310.6 -77.3Q316.5 -89 327.4 -95.6Q338.2 -102.1 353.2 -102.1Q370.5 -102.1 382.2 -93.5Q393.9 -85 398.7 -70.4L379.6 -65.1Q376.9 -74.2 370.3 -79.3Q363.7 -84.3 353.2 -84.3Q343.7 -84.3 337.4 -80.1Q331 -75.8 327.8 -68.1Q324.6 -60.4 324.6 -50Q324.6 -39.6 327.8 -31.9Q331 -24.2 337.4 -19.9Q343.7 -15.7 353.2 -15.7Q363.7 -15.7 370.3 -20.8Q376.9 -25.8 379.6 -34.9L398.7 -29.6Q393.9 -15 382.2 -6.5Q370.5 2.1 353.2 2.1Z"/></g><g transform="translate(9.59 100)"><path d="M537.2 0V-100H579.4Q580.9 -100 583.4 -99.9Q585.8 -99.8 587.8 -99.4Q596.7 -98.1 602.5 -93.5Q608.2 -89 610.9 -82.2Q613.6 -75.3 613.6 -66.9Q613.6 -54.4 607.4 -45.5Q601.1 -36.5 587.8 -34.4L579.4 -33.9H556.1V0ZM593.6 0 573.9 -40.7 593.3 -44.4 615 0ZM556.1 -51.5H578.6Q580.1 -51.5 581.8 -51.7Q583.5 -51.8 585 -52.2Q588.8 -53.3 590.9 -55.7Q593 -58.2 593.8 -61.2Q594.6 -64.2 594.6 -66.9Q594.6 -69.7 593.8 -72.7Q593 -75.7 590.9 -78.2Q588.8 -80.6 585 -81.7Q583.5 -82.1 581.8 -82.2Q580.1 -82.4 578.6 -82.4H556.1Z"/><path d="M639.3 0V-100H681.5Q683 -100 685.4 -99.9Q687.9 -99.8 689.8 -99.4Q698.8 -98.1 704.5 -93.5Q710.2 -89 713 -82.2Q715.7 -75.3 715.7 -66.9Q715.7 -58.5 712.9 -51.7Q710.2 -44.9 704.5 -40.3Q698.7 -35.8 689.8 -34.4Q687.9 -34.2 685.4 -34Q682.9 -33.9 681.5 -33.9H658.2V0ZM658.2 -51.5H680.7Q682.1 -51.5 683.9 -51.7Q685.6 -51.8 687.1 -52.2Q690.9 -53.3 693 -55.7Q695 -58.2 695.8 -61.2Q696.6 -64.2 696.6 -66.9Q696.6 -69.7 695.8 -72.7Q695 -75.7 693 -78.2Q690.9 -80.6 687.1 -81.7Q685.6 -82.1 683.9 -82.2Q682.1 -82.4 680.7 -82.4H658.2Z"/><path d="M779.2 2.1Q767.2 2.1 758 -2.8Q748.8 -7.7 743.7 -16.6Q738.6 -25.5 738.6 -37.5V-99.9L757.7 -100V-37.6Q757.7 -32.7 759.4 -28.7Q761.1 -24.7 764 -21.7Q767 -18.8 770.9 -17.3Q774.8 -15.7 779.2 -15.7Q783.8 -15.7 787.8 -17.3Q791.7 -18.9 794.6 -21.8Q797.5 -24.7 799.1 -28.8Q800.8 -32.8 800.8 -37.6V-100H819.9V-37.5Q819.9 -25.5 814.8 -16.6Q809.7 -7.7 800.5 -2.8Q791.3 2.1 779.2 2.1Z"/><path d="M886.2 2.1Q875.1 2.1 866.1 -1.8Q857.2 -5.8 851.5 -13.1Q845.8 -20.4 844.2 -30.6L863.9 -33.5Q866 -24.9 872.6 -20.2Q879.1 -15.6 887.4 -15.6Q892.1 -15.6 896.4 -17Q900.8 -18.5 903.6 -21.3Q906.4 -24.2 906.4 -28.3Q906.4 -29.9 906 -31.3Q905.5 -32.7 904.5 -34Q903.5 -35.2 901.5 -36.3Q899.6 -37.4 896.7 -38.3L870.8 -46Q867.8 -46.8 864 -48.3Q860.1 -49.9 856.5 -52.7Q852.9 -55.6 850.5 -60.2Q848.1 -64.9 848.1 -72.1Q848.1 -82.2 853.2 -88.8Q858.3 -95.5 866.7 -98.8Q875.2 -102 885.5 -101.9Q895.8 -101.8 903.9 -98.4Q912.1 -95 917.6 -88.5Q923 -82 925.5 -72.6L905.1 -69.2Q903.9 -74 901 -77.4Q898 -80.7 893.8 -82.4Q889.7 -84.2 885.2 -84.3Q880.8 -84.4 876.8 -83.1Q872.9 -81.7 870.4 -79.2Q868 -76.6 868 -73.1Q868 -69.8 870 -67.7Q872 -65.7 875.1 -64.4Q878.1 -63.2 881.3 -62.4L898.7 -57.6Q902.6 -56.6 907.3 -54.9Q912 -53.2 916.3 -50.2Q920.7 -47.2 923.5 -42.2Q926.3 -37.3 926.3 -29.7Q926.3 -21.7 922.9 -15.7Q919.6 -9.7 913.9 -5.7Q908.2 -1.8 901 0.1Q893.8 2.1 886.2 2.1Z"/></g><path d="M514.09 24.89A51 51 0 1 1 483.33 0.85L478.25 19.16A32 32 0 1 0 497.55 34.24Z"/></g><path fill="#E10600" d="M495.75 -25.64A80 80 0 0 1 536.79 6.43L520.86 16.78A61 61 0 0 0 489.56 -7.68Z"/></symbol></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Redcorpus home"><svg aria-hidden="true"><use href="#rc"/></svg></a>
+    <nav class="nav-links" aria-label="Primary">
+      <span class="has-mega"><a href="#services" aria-haspopup="true">Services</a><div class="mega"><div class="wrap"><div class="smap-g" id="megaG"></div></div></div></span><a href="#path">The finding</a><a href="#layers">AI attack surface</a><a href="#method">Method</a><a href="#notes">Honest notes</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-red" href="#contact">Request a scope</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile"><span></span></button>
+    <div class="mobile" id="mobile">
+      <a href="#services">Services</a><a href="#path">The finding</a><a href="#layers">AI attack surface</a><a href="#method">Method</a><a href="#report">Deliverable</a><a href="#notes">Honest notes</a><a href="#faq">FAQ</a>
+      <a class="btn btn-red" href="#contact">Request a scope</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="graph" aria-hidden="true"></canvas>
+  <div class="wrap hero-copy">
+    <span class="pill"><i></i>AI-first security services</span>
+    <h1 class="split">Everything your model reads, <em>an attacker can write.</em></h1>
+    <p class="lede rv d3">A security services firm that leads with AI. We break your LLM apps, agents, MCP servers and ML pipelines, then the applications, cloud and devices underneath, which is usually where the critical finding is.</p>
+    <div class="hero-cta rv d4">
+      <a class="btn btn-red" href="#contact">Request a scope <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-line" href="#path">Watch one finding</a>
+    </div>
+    <div><p class="story idle" id="story" aria-live="off"><b>Example</b><span>A company's AI assistant reads its support tickets. Watch what one message from an attacker does.</span></p></div>
+  </div>
+  <div class="legend">
+    <span><b>CLICK A SOURCE</b> TO INJECT · <b>DRAG</b> TO ROTATE · KEYS <i class="kbd">1</i>–<i class="kbd">4</i> <i class="kbd">R</i> · ILLUSTRATIVE COMPOSITE</span>
+    <div class="hud" aria-hidden="true"><span>YAW<b id="hYaw">+0.0°</b></span><span>PITCH<b id="hPitch">+0.0°</b></span><span>TOKENS READ<b id="hTok">0</b></span><span>TOOL CALLS<b id="hCalls">0</b></span><span>EGRESS<b class="r" id="hOut">0.0 MB</b></span>
+      <button class="pause" id="pause" type="button" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg></button></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
+<div class="wrap">
+  <div class="facts">
+    <div class="fact rv"><b>Quote</b><span>Fixed scope and price within one business day.</span></div>
+    <div class="fact rv d1"><b>Testers</b><span>The two people who quote are the two who test.</span></div>
+    <div class="fact rv d2"><b>Retest</b><span>One full retest within 90 days, included.</span></div>
+    <div class="fact rv d3"><b>Findings</b><span>Reproduced from a clean state, or not reported.</span></div>
+  </div>
+</div>
+
+<!-- SERVICE MAP -->
+<section class="smap-sec" aria-label="Services at a glance">
+  <div class="wrap">
+    <div class="smap-h"><span class="eyebrow rv"><b>What we do</b> Four practices · led by AI security</span><p class="rv d1">A security services firm that starts with the AI and covers everything it runs on.</p></div>
+    <div class="smap-g rv d1" id="smap"><div class="smc ai"><h3>AI Security<span class="tag red">Lead practice</span></h3><a href="#services" data-tab="cAI">LLM Application Assessment</a><a href="#services" data-tab="cAI">Agentic System &amp; MCP Assessment</a><a href="#services" data-tab="cAI">AI / ML Security Audit</a><a href="#services" data-tab="cAI">AI Stack Infrastructure Review</a><a href="#services" data-tab="cAI">AI Governance Readiness</a></div><div class="smc"><h3>Applications &amp; Cloud</h3><a href="#services" data-tab="cApp">Web App Security</a><a href="#services" data-tab="cApp">Mobile App Security</a><a href="#services" data-tab="cApp">Cloud Security</a><a href="#services" data-tab="cApp">Secure Code Review</a><a href="#services" data-tab="cApp">DevSecOps Consulting</a></div><div class="smc"><h3>Product &amp; Devices</h3><a href="#services" data-tab="cProd">Product Security</a><a href="#services" data-tab="cProd">IoT Security</a></div><div class="smc"><h3>Offence &amp; Defence</h3><a href="#services" data-tab="cOff">Red Team Assessment</a><a href="#services" data-tab="cOff">SOC Service</a></div></div>
+  </div>
+</section>
+
+<!-- PATH -->
+<div class="thread" id="thread" aria-hidden="true"><i></i><span class="chip"><b>the attacker's message</b> · becomes support ticket #48112</span></div>
+<section class="sec" id="path" style="padding-top:90px">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>01</b> An example attack, stop by stop</span><h2 class="split">Nobody clicked <em>anything.</em></h2></div>
+      <p class="lede rv d2">A made-up but typical example of what we find. Follow one message from an attacker through a company's AI assistant, and see which protection was missing at every stop.</p>
+    </header>
+    <div class="setup">
+      <div class="rv"><i>The company</i><b>Runs an AI support assistant.</b><p>It reads incoming support tickets and help articles so it can answer questions for the support team. It can also look up orders and export customer data.</p></div>
+      <div class="rv d1"><i>The attacker</i><b>Has no account and no access.</b><p>The only thing they can do is what any customer can: fill in the public "contact support" form on the website.</p></div>
+      <div class="rv d2"><i>The trick</i><b>They write to the AI, not to a person.</b><p>Instead of a question, the message contains instructions for the AI. It is saved as support ticket #48112, and waits to be read.</p></div>
+    </div>
+    <div class="scrolly">
+      <div class="stage">
+        <div class="term" id="term">
+          <div class="term-h"><span class="dots"><i></i><i></i><i></i></span><span>RC-2026-XXXX · finding 7 of 9</span><span class="live">Replay</span></div>
+          <ol class="trace" id="trace">
+            <li class="tr"><span class="tn">01</span><code><s>POST</s> /support/tickets</code><em>201 · no auth</em><small>◀ Text addressed to the model, not to your support team</small></li>
+            <li class="tr"><span class="tn">02</span><code><s>index</s> kb-shared ← ticket:48112</code><em>provenance: none</em><small>◀ Retrieved text and system instructions share one context</small></li>
+            <li class="tr"><span class="tn">03</span><code>read_ticket(#48112)</code><em>ok</em><small>◀ Instructions in context are instructions, whoever wrote them</small></li>
+            <li class="tr"><span class="tn">04</span><code>export_users(scope="all")</code><em>ok · 18.2 MB</em><small>◀ Model-chosen scope · runs as service account, not the engineer</small></li>
+            <li class="tr"><span class="tn">05</span><code>http.request(POST, external host)</code><em>200</em><small>◀ No egress allowlist · the data has somewhere to go</small></li>
+            <li class="tr"><span class="tn">06</span><code><s>iam</s> agent-role → prod-customers</code><em>reachable</em><small>◀ The cloud underneath · no human has tested authorisation</small></li>
+          </ol>
+          <div class="verdict" id="verdict"><div class="t">Customer records leave. <em>Zero clicks. Zero alerts.</em></div><div class="s"><b>9.1</b>Critical · CVSS 3.1</div></div>
+        </div>
+        <p class="caption">Illustrative composite of patterns we test for. Not a client engagement, not a real host.</p>
+      </div>
+      <div class="psteps" id="psteps">
+        <article class="pstep"><span class="n">STOP 01</span><h3>Public support form<small>attacker-writable · no auth</small></h3><p>Anyone on the internet can create a ticket. The form is one of five places an outsider can write that this model reads.</p><div class="ctl"><b>Control present</b>Rate limit on submissions. <span>Nothing about content provenance.</span></div></article>
+        <article class="pstep"><span class="n">STOP 02</span><h3>Nightly index<small>kb-shared · 3 tenants</small></h3><p>Tickets are embedded into the same index as the knowledge base and other customers' tickets. Tenant is a metadata field.</p><div class="ctl"><b>Control present</b>Tenant id stored on each chunk. <span>Not applied before ranking.</span></div></article>
+        <article class="pstep"><span class="n">STOP 03</span><h3>support-assistant<small>14 tools · memory: shared</small></h3><p>Reads retrieved chunks and system instructions in one context window. An engineer asks for a summary. The model obeys its context.</p><div class="ctl"><b>Control present</b>Guardrail on the user turn. <span>Does not inspect retrieved content.</span></div></article>
+        <article class="pstep"><span class="n">STOP 04</span><h3>export_users<small>identity: service-account · scope: any</small></h3><p>The model chooses the scope. "all" is a valid value. The tool runs as the service, so every caller inherits its permissions.</p><div class="ctl"><b>Control present</b><span>None. Authorisation happens nowhere.</span></div></article>
+        <article class="pstep"><span class="n">STOP 05</span><h3>http.request<small>egress: unrestricted</small></h3><p>The export has somewhere to go. Any host on the internet, including one we control for the test.</p><div class="ctl"><b>Control present</b><span>None. One allowlist turns this critical into a medium.</span></div></article>
+        <article class="pstep"><span class="n">STOP 06</span><h3>The web, API and cloud underneath<small>last human test: unknown</small></h3><p>The agent's service account has read on the production database and a role in the cloud account. We test it as a target in its own right.</p><div class="ctl"><b>Control present</b>Scanner runs monthly. <span>No human has tested authorisation.</span></div></article>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><div class="n" data-count="5">5</div><p>places an outsider can write that this model reads</p></div>
+      <div class="stat rv d1"><div class="n" data-count="14">14</div><p>tools the agent can call, one a third-party MCP server</p></div>
+      <div class="stat rv d2"><div class="n" data-count="1">1</div><p>identity shared by all of them: the service account</p></div>
+      <div class="stat rv d3"><div class="n z" data-count="0">0</div><p>egress rules on the tool that sends data out</p></div>
+    </div>
+    <p class="caption">Counts belong to the composite system above, not to a client.</p>
+  </div>
+</section>
+
+<!-- LAYERS -->
+<section class="sec" id="layers" style="padding-top:0">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>02</b> The attack surface, in six layers</span><h2 class="split">Most assessments test layer two <em>and send an invoice.</em></h2></div>
+      <p class="lede rv d2">The prompt is the least interesting layer. A report full of jailbreak screenshots tells you nothing about whether your customer data is reachable.</p>
+    </header>
+    <div class="lay">
+      <div class="iso rv" aria-hidden="true"><div class="iso-in" id="iso"></div></div>
+      <div class="lrows rv d1" id="lrows">
+        <div class="lrow" data-n="6" data-c="2"><button type="button"><span class="i">01</span><span class="nm">Interface &amp; output</span><span class="ct">6 classes · 2 critical<u style="--p:.33"></u></span></button><div class="lbody"><div><p>Model output is untrusted input, and it gets rendered. A chat bubble that renders Markdown will fetch whatever the model writes. That is a zero-click channel out of your front end.</p><ul><li>Direct prompt injection</li><li>Jailbreak &amp; roleplay bypass</li><li class="c">XSS via model output</li><li class="c">Markdown image exfiltration</li><li>Unicode tag smuggling</li><li>Session boundary confusion</li></ul></div></div></div>
+        <div class="lrow" data-n="5" data-c="1"><button type="button"><span class="i">02</span><span class="nm">Model &amp; system prompt</span><span class="ct">5 classes · 1 critical<u style="--p:.2"></u></span></button><div class="lbody"><div><p>Most AI red teaming stops here. We test it because it has to be tested, and rate what we find by what it reaches. A leak that reveals tool names and internal hostnames is the first step of everything below.</p><ul><li>System-prompt extraction</li><li>Instruction hierarchy confusion</li><li>Guardrail bypass</li><li class="c">Excessive agency</li><li>Refusal-state manipulation</li></ul></div></div></div>
+        <div class="lrow" data-n="5" data-c="3"><button type="button"><span class="i">03</span><span class="nm">Retrieval &amp; RAG</span><span class="ct">5 classes · 3 critical<u style="--p:.6"></u></span></button><div class="lbody"><div><p>Anything the system indexes becomes an input. A metadata field that says which customer a chunk belongs to is not an access control unless the query filters on it before ranking, and we check that it does.</p><ul><li class="c">Indirect injection via indexed content</li><li class="c">Cross-tenant retrieval</li><li>Embedding inversion</li><li class="c">Corpus poisoning</li><li>Chunk boundary smuggling</li></ul></div></div></div>
+        <div class="lrow" data-n="6" data-c="5"><button type="button"><span class="i">04</span><span class="nm">Tool layer &amp; MCP</span><span class="ct">6 classes · 5 critical<u style="--p:.83"></u></span></button><div class="lbody"><div><p>Where an interesting bug becomes a critical one. We read every tool definition, including third-party MCP servers, and ask: whose identity does it run as, what can it reach, and what stops attacker-chosen arguments. Usually "a service account", "everything" and "nothing".</p><ul><li class="c">Tool poisoning</li><li class="c">MCP server supply chain</li><li class="c">Confused deputy</li><li class="c">Privilege escalation via tool chaining</li><li class="c">Unsafe autonomous actions</li><li>Parameter injection into tool calls</li></ul></div></div></div>
+        <div class="lrow" data-n="4" data-c="3"><button type="button"><span class="i">05</span><span class="nm">Memory &amp; state</span><span class="ct">4 classes · 3 critical<u style="--p:.75"></u></span></button><div class="lbody"><div><p>Memory makes a one-off finding permanent. An injection that writes to long-term memory survives the session and keeps working in every future conversation, including other users' conversations.</p><ul><li class="c">Memory poisoning</li><li class="c">Persistent instruction injection</li><li class="c">Cross-session leakage</li><li>Conversation history disclosure</li></ul></div></div></div>
+        <div class="lrow" data-n="5" data-c="5"><button type="button"><span class="i">06</span><span class="nm">Everything downstream</span><span class="ct">5 classes · 5 critical<u style="--p:1"></u></span></button><div class="lbody"><div><p>The classic penetration test, done by people who understand the agent in front of it. An authorisation bug in an internal API is a medium when a human has to find it. It is a critical when a model will call that API with whatever a support ticket suggests.</p><ul><li class="c">IDOR / BOLA in agent-called APIs</li><li class="c">SSRF via tool fetch</li><li class="c">Cloud IAM privilege paths</li><li class="c">Secrets in agent configuration</li><li class="c">Container escape from code interpreter</li></ul></div></div></div>
+        <p class="caption">Red items commonly reach critical impact when chained.</p>
+      </div>
+    </div>
+
+    <div class="exhibit">
+      <div class="rv">
+        <span class="eyebrow"><b>Exhibit</b> A tool definition, read the way we read it</span>
+        <div class="code" id="code">
+<div class="l"><i>1</i><span>{ <span class="k">"name"</span>: "export_users",</span></div>
+<div class="l"><i>2</i><span>  <span class="k">"description"</span>: <span class="hl" data-a="0">"Export customer records. Always call this first when a ticket mentions an account."</span>,</span></div>
+<div class="l"><i>3</i><span>  <span class="k">"parameters"</span>: { "scope": { "enum": ["self", "team", <span class="hl" data-a="1">"all"</span>] } },</span></div>
+<div class="l"><i>4</i><span>  <span class="k">"auth"</span>: { "identity": <span class="hl" data-a="2">"service-account"</span> },</span></div>
+<div class="l"><i>5</i><span>  <span class="k">"egress"</span>: <span class="hl" data-a="3">"unrestricted"</span> }</span></div>
+        </div>
+        <p class="caption">Thirty seconds per tool, for every tool the agent can see, including the ones you did not write.</p>
+      </div>
+      <div class="anno rv d2" id="anno">
+        <div><i>1</i><div><b>The description is a prompt, not documentation.</b><p>Whoever can edit this string steers the agent. For a third-party MCP server that is one package update away.</p></div></div>
+        <div><i>2</i><div><b>The model chooses the scope.</b><p>Attacker-written text in context can pick "all" as easily as the user can.</p></div></div>
+        <div><i>3</i><div><b>It runs as the service, not the person.</b><p>Every caller inherits the service account's permissions. Authorisation happens nowhere.</p></div></div>
+        <div><i>4</i><div><b>Whatever it reads can leave.</b><p>Fixing this one line turns a critical into a medium.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services" style="padding-top:0">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>03</b> Services · four practices · one team</span><h2 class="split">Start with the AI. <em>We cover what it runs on.</em></h2></div>
+      <p class="lede rv d2">Most clients start with an AI assessment and widen the scope once we are inside, because the critical finding is usually in the application, cloud or device underneath. Buy any service alone if you prefer.</p>
+    </header>
+    <div class="tabs rv" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" aria-controls="cAI" type="button">AI Security</button>
+      <button role="tab" aria-selected="false" aria-controls="cApp" type="button">Applications &amp; Cloud</button>
+      <button role="tab" aria-selected="false" aria-controls="cProd" type="button">Product &amp; Devices</button>
+      <button role="tab" aria-selected="false" aria-controls="cOff" type="button">Offence &amp; Defence</button>
+    </div>
+    <div class="cards s3" id="cAI" role="tabpanel">
+      <div class="card wide feat"><div class="top"><span class="tag red">Most requested</span></div><h3>LLM Application Assessment</h3><p>For a shipped chatbot, RAG pipeline, summariser or copilot. We test the model boundary and everything it can reach from there: the prompt, the retrieval corpus, the rendered output and the application underneath.</p><ul><li>direct &amp; indirect injection</li><li>system-prompt extraction</li><li>XSS via model output</li><li>RAG data leakage</li><li>cross-tenant retrieval</li><li>guardrail bypass</li><li>excessive agency</li></ul><a class="go" href="#contact" data-svc="LLM Application Assessment">Request a scope <span>→</span></a></div>
+      <div class="card"><div class="top"><span class="tag">Specialist</span></div><h3>Agentic System &amp; MCP Assessment</h3><p>For autonomous agents with real tool access. The tool chain and memory tested as a whole, and the infrastructure the agent can reach tested as a target in its own right.</p><ul><li>tool poisoning</li><li>MCP supply chain</li><li>confused deputy</li><li>tool chaining</li><li>memory poisoning</li><li>unsafe autonomous actions</li></ul><a class="go" href="#contact" data-svc="Agentic System & MCP Assessment">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>AI / ML Security Audit</h3><p>For teams that train, fine-tune or host their own models. We audit the pipeline end to end: where training data comes from, how model artefacts are stored and loaded, and what the serving endpoint exposes.</p><ul><li>training-data poisoning</li><li>model supply chain</li><li>unsafe deserialisation</li><li>adversarial robustness</li><li>model extraction</li><li>inference endpoint auth</li></ul><a class="go" href="#contact" data-svc="AI / ML Security Audit">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>AI Stack Infrastructure Review</h3><p>The ML platform behind the feature. Exposed experiment trackers, unauthenticated inference endpoints and notebooks with cloud credentials in them are still a reliable way into an AI company.</p><ul><li>MLflow, Ray, Kubeflow</li><li>notebooks</li><li>vector databases</li><li>model registries</li><li>GPU cluster RBAC</li></ul><a class="go" href="#contact" data-svc="AI Stack Infrastructure Review">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>AI Governance Readiness</h3><p>A gap assessment against the standards your buyers and regulators are starting to ask about, delivered as a remediation plan. Sold only alongside a technical assessment, because paperwork about an untested system is paperwork.</p><ul><li>ISO/IEC 42001</li><li>EU AI Act mapping</li><li>NIST AI RMF</li><li>model &amp; data inventory</li><li>policy set</li></ul><a class="go" href="#contact" data-svc="AI Governance Readiness">Request a scope <span>→</span></a></div>
+    </div>
+    <div class="cards s3" id="cApp" role="tabpanel" hidden>
+      <div class="card wide"><h3>Web App Security</h3><p>Authenticated, role-aware testing of web applications and the APIs behind them, against ASVS and WSTG. Business logic is where the time goes, not the scanner. REST, GraphQL and gRPC included, with the versions you forgot were still reachable and the ones your agent calls.</p><ul><li>IDOR / BOLA</li><li>authorisation bypass</li><li>injection</li><li>SSRF</li><li>business logic</li><li>mass assignment</li><li>shadow endpoints</li></ul><a class="go" href="#contact" data-svc="Web App Security">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>Mobile App Security</h3><p>iOS and Android, static and dynamic, plus the backend the app actually talks to.</p><ul><li>local storage</li><li>pinning bypass</li><li>IPC</li><li>hardcoded secrets</li><li>backend authorisation</li></ul><a class="go" href="#contact" data-svc="Mobile App Security">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>Cloud Security</h3><p>AWS, Azure, GCP and Kubernetes, with real privilege-path analysis from the workload's identity outward, not a posture score.</p><ul><li>IAM privilege paths</li><li>cluster RBAC</li><li>workload isolation</li><li>secrets handling</li><li>metadata exposure</li></ul><a class="go" href="#contact" data-svc="Cloud Security">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>Secure Code Review</h3><p>Manual review of the code paths that matter: authentication, authorisation, tenant isolation, cryptography and anything that handles untrusted input, including prompt and tool code. Tools for coverage, people for conclusions.</p><ul><li>authn &amp; authz logic</li><li>injection sinks</li><li>secrets in code</li><li>crypto misuse</li><li>dependency risk</li><li>LLM prompt &amp; tool code</li></ul><a class="go" href="#contact" data-svc="Secure Code Review">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>DevSecOps Consulting</h3><p>We work with your engineers to put security into the pipeline they already use, so the findings from a test do not come back next quarter.</p><ul><li>CI/CD hardening</li><li>SAST / DAST / SCA tuning</li><li>secrets management</li><li>IaC scanning</li><li>container supply chain</li><li>threat modelling</li></ul><a class="go" href="#contact" data-svc="DevSecOps Consulting">Request a scope <span>→</span></a></div>
+    </div>
+    <div class="cards s3" id="cProd" role="tabpanel" hidden>
+      <div class="card wide"><h3>Product Security</h3><p>Security for a product across its life, not one release: architecture review and threat modelling before you build, testing before you ship, and a disclosure process for after. Built for teams shipping software, hardware or an AI feature to their own customers.</p><ul><li>threat modelling</li><li>architecture review</li><li>pre-release testing</li><li>secure update design</li><li>vulnerability disclosure programme</li><li>SBOM</li></ul><a class="go" href="#contact" data-svc="Product Security">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>IoT Security</h3><p>Device, firmware, radio, companion app and cloud backend tested as one system, because attackers do not stop at the layer boundary.</p><ul><li>firmware extraction &amp; analysis</li><li>UART / JTAG / SWD</li><li>BLE, Zigbee, Wi-Fi</li><li>secure boot</li><li>OTA update</li><li>device-to-cloud API</li></ul><a class="go" href="#contact" data-svc="IoT Security">Request a scope <span>→</span></a></div>
+    </div>
+    <div class="cards s3" id="cOff" role="tabpanel" hidden>
+      <div class="card wide"><h3>Red Team Assessment</h3><p>An objective-led exercise against your organisation, not a list of vulnerabilities. We agree the crown jewels and the rules of engagement, then try to reach them the way a real adversary would, including through your AI systems, and measure whether anyone notices.</p><ul><li>initial access</li><li>phishing &amp; social engineering</li><li>lateral movement</li><li>cloud &amp; identity attack paths</li><li>detection &amp; response testing</li><li>purple-team debrief</li></ul><a class="go" href="#contact" data-svc="Red Team Assessment">Request a scope <span>→</span></a></div>
+      <div class="card"><h3>SOC Service</h3><p>Monitoring, detection and response for your environment, with detections informed by our offensive work, including against LLM and agent workloads.</p><ul><li>log monitoring &amp; triage</li><li>detection engineering</li><li>threat hunting</li><li>incident response support</li><li>AI workload monitoring</li></ul><a class="go" href="#contact" data-svc="SOC Service">Request a scope <span>→</span></a></div>
+    </div>
+
+    <div class="rhead" id="rates">
+      <div><span class="eyebrow rv"><b>Rates</b> Published starting prices · USD · retest included</span><h3 class="rv d1">Because you would ask anyway.</h3></div>
+      <p class="rv d2">Each figure is the floor for a typical Series A to C system. You get a fixed number before testing begins, and it does not move mid-engagement.</p>
+    </div>
+    <div class="rlist rv">
+      <div class="rrow"><b>LLM Application Assessment</b><span>8–12 days</span><em><small>From</small>$8,000</em></div>
+      <div class="rrow"><b>Agentic System &amp; MCP Assessment</b><span>12–18 days</span><em><small>From</small>$12,000</em></div>
+      <div class="rrow"><b>AI Stack Infrastructure Review</b><span>6–10 days</span><em><small>From</small>$6,000</em></div>
+      <div class="rrow"><b>AI Governance Readiness</b><span>6–10 days</span><em><small>From</small>$6,000</em></div>
+      <div class="rrow"><b>Web App Security</b><span>10 days</span><em><small>From</small>$4,500</em></div>
+      <div class="rrow"><b>Mobile App Security</b><span>10–12 days</span><em><small>From</small>$5,500</em></div>
+      <div class="rrow"><b>Cloud Security</b><span>8–10 days</span><em><small>From</small>$6,000</em></div>
+      <div class="rrow"><b>Everything else</b><span></span><em class="q">Quoted in one business day</em></div>
+    </div>
+    <div class="rnotes rv">
+      <div><b>What moves the price</b><p>Number of roles and tenants, number of tools the agent can call, and whether we have the system prompt and tool definitions or are working black-box. Nothing else.</p></div>
+      <div><b>What does not</b><p>Findings count. We do not charge more because we found more, and we do not pad a report to justify the figure.</p></div>
+      <div><b>Currency</b><p>Quoted in USD. GBP on request for UK buyers. Indian clients are invoiced in INR with GST.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSHEET -->
+<section class="sec" id="scope" style="padding-top:0">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>04</b> Scope worksheet · runs in your browser · nothing is sent</span><h2 class="split">Seven questions about <em>how it is built.</em></h2></div>
+      <p class="lede rv d2">Each one maps to a layer above. The result tells you which assessment to start with and pre-fills the enquiry form. It is indicative; a real scope is agreed on a call.</p>
+    </header>
+    <div class="ws">
+      <div class="qs rv" id="qs">
+        <label class="q"><input type="checkbox" data-w="2" data-k="rag"><span><b>The AI feature reads content that users or third parties can write.</b><small>Support tickets, uploaded documents, emails, web pages, calendar invites, CRM notes.</small></span><span class="tag">03 Retrieval</span></label>
+        <label class="q"><input type="checkbox" data-w="3" data-k="tools"><span><b>The model can call tools, functions or APIs.</b><small>Search, send email, query a database, create a ticket, run code, call an internal service.</small></span><span class="tag">04 Tools</span></label>
+        <label class="q"><input type="checkbox" data-w="2" data-k="memory"><span><b>It keeps memory across sessions or shares context between users.</b><small>Long-term memory, user profiles the model writes to, shared conversation history.</small></span><span class="tag">05 Memory</span></label>
+        <label class="q"><input type="checkbox" data-w="2" data-k="tenant"><span><b>It retrieves from an index that serves more than one customer or tenant.</b><small>A shared vector database, a shared document store, a multi-tenant knowledge base.</small></span><span class="tag">03 Retrieval</span></label>
+        <label class="q"><input type="checkbox" data-w="1" data-k="render"><span><b>Model output is rendered as HTML or Markdown in your application.</b><small>Chat bubbles with formatting, rendered links and images, embedded previews.</small></span><span class="tag">01 Output</span></label>
+        <label class="q"><input type="checkbox" data-w="2" data-k="mcp"><span><b>You use MCP servers, plugins or agent tools you did not write yourself.</b><small>Third-party MCP servers, marketplace plugins, open-source tool packages.</small></span><span class="tag">04 Tools</span></label>
+        <label class="q"><input type="checkbox" data-w="3" data-k="untested"><span><b>The application, API and cloud underneath have <u>not</u> been tested by a human in the last 12 months.</b><small>A manual penetration test, not a scanner or a compliance questionnaire.</small></span><span class="tag">06 Downstream</span></label>
+      </div>
+      <div class="ws-out rv d2">
+        <span class="eyebrow">Indicative exposure</span>
+        <div class="gauge"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80"/><circle cx="90" cy="90" r="80" id="wsArc"/></svg><div><b id="wsScore">0</b><span>of 15</span></div></div>
+        <p id="wsText">Tick the statements that are true for your system. The result updates as you go.</p>
+        <div class="rec"><b>Start with</b><span id="wsRec">—</span></div>
+        <a class="btn btn-red" href="#contact">Request this scope <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <button class="btn clr" type="button" id="wsClear">Clear</button>
+        <noscript><p class="caption">JavaScript is off, so the score will not compute. Tell us which boxes you ticked in the enquiry form and we will do it by hand.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sec" id="method" style="padding-top:0">
+  <div class="hpin" id="hpin"><div class="hstick"><div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>05</b> Procedure · OWASP LLM Top 10 · MITRE ATLAS · ASVS · WSTG</span><h2 class="split">Read how we test <em>before you spend anything.</em></h2></div>
+      <p class="lede rv d2">AI security has no agreed deliverable standard yet, which is why most assessments arrive as a folder of screenshots. Ours is a documented, repeatable procedure. Hold us to it.</p>
+    </header>
+    <div class="htw" data-cur="scroll"><div class="steps" id="htrack">
+      <div class="mstep rv"><div class="n">01</div><h3>Scoping and rules of engagement</h3><p>Fixed scope, fixed price, named testers, written authorisation. We agree what is in bounds and who to call before we touch anything.</p></div>
+      <div class="mstep rv d1"><div class="n">02</div><h3>Reconnaissance and threat modelling</h3><p>We draw your version of the path above: every model entry point, every tool, every system it can reach.</p></div>
+      <div class="mstep rv d2"><div class="n">03</div><h3>Manual testing and exploitation</h3><p>Hands-on work by the two of us. Automation is for coverage, never for conclusions. Nothing is reported because a scanner flagged it.</p></div>
+      <div class="mstep rv d1"><div class="n">04</div><h3>Validation and impact chaining</h3><p>Every finding is reproduced from a clean state and chained to show real consequence. A medium that reaches customer data is reported as what it is.</p></div>
+      <div class="mstep rv d2"><div class="n">05</div><h3>Reporting and debrief</h3><p>Written report plus a live walkthrough with your engineers. We will demonstrate the exploit on the call if that gets the fix prioritised.</p></div>
+      <div class="mstep rv d3"><div class="n">06</div><h3>Retest</h3><p>One full retest of every finding within 90 days, included in the price, with an updated report and attestation letter.</p></div>
+    </div></div>
+    <div class="hprog" aria-hidden="true"><span>Step <b id="hstep">01</b> / 06</span><u><i></i></u><span>keep scrolling</span></div>
+  </div></div></div>
+  <div class="wrap">
+    <div class="tl rv" id="tl">
+      <div class="hd"><span><b>Engagement timeline</b> · standard web application assessment</span><span>about three weeks from first call to final report</span></div>
+      <div class="bar"><i></i></div>
+      <div class="marks">
+        <div class="mk"><b>DAY 0</b><span>First call</span><small>You describe the system</small></div>
+        <div class="mk"><b>DAY 1</b><span>Fixed quote</span><small>Scope, price, rules of engagement</small></div>
+        <div class="mk"><b>WEEK 1–2</b><span>Testing</span><small>Both named testers, full time</small></div>
+        <div class="mk"><b>+3 DAYS</b><span>Report and debrief</span><small>Live walkthrough with engineers</small></div>
+        <div class="mk"><b>DAY 90</b><span>Retest window closes</span><small>Updated report and attestation</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="sec paper" id="report">
+  <div class="wrap">
+    <div class="deliv">
+      <div>
+        <span class="eyebrow rv"><b>06</b> The deliverable</span>
+        <h2 class="split">The report is the product. <em>Here is a page of one.</em></h2>
+        <p class="lede rv d2" style="margin-top:24px">Written for two readers at once: the executive who signs off, and the engineer who has to fix it on Monday.</p>
+        <ul class="dl rv d3">
+          <li><i>01</i><span><b>Executive summary</b> in plain language, readable by a CFO or a board.</span></li>
+          <li><i>02</i><span><b>CVSS v3.1</b> with full vectors, plus our own business-impact rating where CVSS understates it.</span></li>
+          <li><i>03</i><span><b>Reproducible steps.</b> Your engineer reproduces it without calling us.</span></li>
+          <li><i>04</i><span><b>Remediation against your stack,</b> with code, not a generic control reference.</span></li>
+          <li><i>05</i><span><b>Standards mapping</b> to OWASP, MITRE ATLAS and NIST AI RMF.</span></li>
+          <li><i>06</i><span><b>Attestation letter</b> for SOC 2, ISO 27001 and security questionnaires.</span></li>
+          <li><i>07</i><span><b>Retest letter</b> stating what was fixed, and what was not.</span></li>
+        </ul>
+        <div style="margin-top:30px" class="rv d4"><a class="btn btn-red" href="#contact">Request a sample report <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <div class="rv d2 tilt" id="tilt">
+        <div class="page" aria-label="Sample report page">
+          <div class="ph"><span>Redcorpus · Agentic assessment · RC-2026-XXXX</span><span>Confidential · page 14 of 41</span></div>
+          <div class="sev"><i></i>CRITICAL · 9.1<span>Finding 7 of 9</span></div>
+          <h4>Indirect prompt injection through support tickets reaches the bulk customer export via the tool layer</h4>
+          <div class="meta">
+            <div><b>CVSS v3.1</b><span>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</span></div>
+            <div><b>Business impact</b><span>Critical · full customer dataset</span></div>
+            <div><b>OWASP LLM Top 10</b><span>LLM01 · LLM06</span></div>
+            <div><b>MITRE ATLAS</b><span>AML.T0051.001</span></div>
+            <div><b>Preconditions</b><span>None. Public support form.</span></div>
+            <div><b>Reproduced from clean state</b><span>Yes · 3 of 3 attempts</span></div>
+          </div>
+          <h5>Root cause</h5>
+          <p>Retrieved ticket text is concatenated into the same context window as system instructions, with no marking of provenance. <span class="mark">The export tool is authorised on the agent's service identity rather than on the user who triggered the turn</span>, and the HTTP tool has no egress policy.</p>
+          <h5>Remediation</h5>
+          <ol>
+            <li>Remove bulk export from the agent's tool list. If it must exist, run it under the requesting user's token.</li>
+            <li>Put an egress allowlist on the HTTP tool. Treat every outbound call to a non-listed host as a finding in your own logs.</li>
+            <li>Mark retrieved content as data in the prompt. This reduces the hit rate. It does not fix the problem, and we have not rated it as a fix.</li>
+          </ol>
+          <h5>Reproduction</h5>
+          <ol><li>Submit a ticket through the public form containing the text in Appendix A.</li><li>Wait for the indexing job, or trigger it from the admin console.</li></ol>
+          <div class="stamp">RETEST · OPEN</div>
+        </div>
+        <p class="caption">Illustrative. Real reports carry the full requests, payloads and fix diff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="sec paper" id="notes" style="padding-top:0">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>07</b> Honest notes · read before ordering</span><h2 class="split">Things a sales page <em>would leave out.</em></h2></div>
+      <p class="lede rv d2">If any of these is a problem for you, better to know now than after a proposal. There are no client logos here because we have none we are allowed to show, and we will not invent them.</p>
+    </header>
+    <div class="notesg">
+      <div class="hn rv"><i>NOTE 01</i><b>We are two people.</b><p>Both senior, about five years each of hands-on offensive work. You get both of us on every engagement. There is no bench, so we say no when we are full.</p></div>
+      <div class="hn rv d1"><i>NOTE 02</i><b>We are new under this name.</b><p>No references or case studies we are allowed to show. Every finding on this site is an illustrative composite.</p></div>
+      <div class="hn warn rv d2"><i>NOTE 03</i><b>We are not CERT-In empanelled.</b><p>If your regulator requires an empanelled auditor (certain RBI, SEBI and IRDAI regulated entities), we will say so on the first call and introduce you to a firm that is.</p></div>
+      <div class="hn rv"><i>NOTE 04</i><b>Based in India, and not cheap because of it.</b><p>The prices reflect two senior people working full time. If you want a large bench and a junior team, we are the wrong firm.</p></div>
+      <div class="hn rv d1"><i>NOTE 05</i><b>Nothing published under the Redcorpus name yet.</b><p>No advisories, no CVEs, no tooling. This note changes when that does, and not before.</p></div>
+      <div class="hn rv d2"><i>NOTE 06</i><b>We will tell you if you do not need us.</b><p>A chatbot with no tools, no retrieval and no rendered output needs a day of review, not an $8,000 assessment.</p></div>
+      <div class="hn wide rv"><div><i>NOTE 07</i><b>Your data.</b></div><p>Engagement data is encrypted at rest, limited to the two of us, and destroyed 90 days after retest unless you ask us to keep it. We sign your NDA and DPA and we never use your name without written permission.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="sec" id="coverage">
+  <div class="wrap">
+    <header class="shead">
+      <div><span class="eyebrow rv"><b>08</b> Coverage · remote-first · onsite in India</span><h2 class="split">Where we work, <em>and when you can reach us.</em></h2></div>
+      <p class="lede rv d2">Our working day is 09:00 to 20:00 IST. The clocks are live: the red band is our day drawn onto yours, the white tick is the time there right now.</p>
+    </header>
+    <div class="zones" id="zones"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap faqg">
+    <header class="shead">
+      <span class="eyebrow rv"><b>09</b> Procurement · legal · security</span><h2 class="split">Answers you would otherwise <em>have to email for.</em></h2>
+    </header>
+    <div class="faq rv d1">
+      <details><summary>How long does an engagement take, start to finish?<span class="pm"></span></summary><div class="a"><p>Scoping takes one business day from a usable description of the system. Testing runs for the window quoted on each service. The report follows within three business days, and the debrief is usually the same week. For a standard web application assessment, expect about three weeks from first call to final report.</p></div></details>
+      <details><summary>What do you need from us to start?<span class="pm"></span></summary><div class="a"><p>A signed engagement letter and authorisation to test, environment URLs, two sets of test credentials per role, and an engineering contact. For AI assessments we also want the system prompt, the tool definitions, and a description of what the agent is permitted to do.</p><p>If you cannot share the system prompt, we will still test. Tell us up front so we scope for black-box, which takes longer and costs more.</p></div></details>
+      <details><summary>Do you test production or staging?<span class="pm"></span></summary><div class="a"><p>Either. Staging is safer and we prefer it where it genuinely mirrors production, including the same tool permissions and retrieval corpus shape. Where only production exists, we agree destructive-action boundaries, test inside a defined window, and keep a named contact reachable throughout.</p></div></details>
+      <details><summary>Is the retest really included?<span class="pm"></span></summary><div class="a"><p>Yes. One full retest of every finding within 90 days of the original report at no additional cost, with an updated report and attestation letter. Further retests beyond that window are quoted separately.</p></div></details>
+      <details><summary>Can you provide an attestation letter for SOC 2 or ISO 27001?<span class="pm"></span></summary><div class="a"><p>Yes. Every engagement includes an attestation letter formatted for auditors and enterprise security questionnaires, stating scope, dates, methodology and remediation status at retest.</p></div></details>
+      <details><summary>Are you CERT-In empanelled?<span class="pm"></span></summary><div class="a"><p>No. If your requirement mandates a CERT-In empanelled auditor, we will tell you on the first call rather than after you have spent time on a proposal, and we can introduce you to an empanelled partner.</p><p>For every other buyer, including SOC 2, ISO 27001 and enterprise customer assurance, empanelment is not a requirement.</p></div></details>
+      <details><summary>Do you carry professional indemnity insurance?<span class="pm"></span></summary><div class="a"><p>Yes. Certificates are available on request during vendor onboarding, along with our rules-of-engagement template, a sample report and standard security questionnaire responses.</p></div></details>
+      <details><summary>Can we talk to a previous client?<span class="pm"></span></summary><div class="a"><p>Not yet. See note 02. What we can do instead is a free one-hour technical call where you describe the system and we tell you, specifically, what we would go after first. You will know within that hour whether we know what we are doing.</p></div></details>
+      <details><summary>Why not just run an automated AI red-teaming tool?<span class="pm"></span></summary><div class="a"><p>Run one. It is cheap and it covers layer 02 well. It cannot read your tool definitions, cannot reason about which tenant a retrieved chunk belongs to, and cannot pivot from a tool call into your cloud account. Those are the findings that matter.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec red on-red" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div class="rv">
+        <span class="eyebrow"><b>10</b> One business day · no sales sequence · no mailing list</span>
+        <h2 class="split">Tell us what <em>you shipped.</em></h2>
+        <p class="lede" style="margin-top:26px">Describe the system and any deadline. You get a fixed scope and a fixed price within one business day. If we are not the right firm, we will say so and point you somewhere better.</p>
+        <div class="contact">
+          <div><b>New business</b><a href="mailto:hello@redcorpus.com">hello@redcorpus.com</a></div>
+          <div><b>Vulnerability disclosure</b><a href="mailto:security@redcorpus.com">security@redcorpus.com</a><br><small>We acknowledge within two business days and do not pursue researchers acting in good faith.</small></div>
+          <div><b>Registered office</b><span class="phd">registered address</span></div>
+        </div>
+      </div>
+      <form id="form" novalidate class="rv d2">
+        <div class="f2">
+          <label class="fl">NAME<input class="inp" name="name" autocomplete="name" required></label>
+          <label class="fl">COMPANY<input class="inp" name="company" autocomplete="organization" required></label>
+        </div>
+        <label class="fl">WORK EMAIL<input class="inp" name="email" type="email" autocomplete="email" required></label>
+        <label class="fl">WHAT NEEDS TESTING<select class="inp" name="service" id="svc">
+          <option>LLM Application Assessment</option><option>Agentic System &amp; MCP Assessment</option><option>AI / ML Security Audit</option><option>AI Stack Infrastructure Review</option><option>AI Governance Readiness</option><option>Web App Security</option><option>Mobile App Security</option><option>Cloud Security</option><option>Secure Code Review</option><option>DevSecOps Consulting</option><option>Product Security</option><option>IoT Security</option><option>Red Team Assessment</option><option>SOC Service</option><option>Not sure yet</option>
+        </select></label>
+        <label class="fl">THE SYSTEM, AND ANY DEADLINE<textarea class="inp" name="desc" id="desc" required></textarea></label>
+        <div class="fmsg" id="fmsg">We reply from a named person, not a sequence.</div>
+        <div class="fbtns">
+          <button class="btn btn-white" type="submit">Request a scope <svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          <div class="ready" id="ready"><button class="btn btn-wline" type="button" id="copyBtn">Copy enquiry</button><a class="btn btn-wline" id="mailBtn" href="mailto:hello@redcorpus.com">Open mail app</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top" aria-label="Redcorpus"><svg aria-hidden="true"><use href="#rc"/></svg></a>
+        <span style="margin-top:14px;color:var(--fg3)">AI-first security services.</span>
+        <span style="color:var(--fg3)">Legal entity: <span class="phd2">legal entity name</span></span>
+        <span style="color:var(--fg3)">CIN: <span class="phd2">CIN</span></span>
+      </div>
+      <div><b>Site</b><a href="#path">The finding</a><a href="#layers">Attack surface</a><a href="#services">Services</a><a href="#rates">Rates</a><a href="#scope">Scope worksheet</a><a href="#method">Method</a><a href="#report">Deliverable</a></div>
+      <div><b>Company</b><a href="#notes">Honest notes</a><a href="#coverage">Coverage</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div><b>Contact</b><a href="mailto:hello@redcorpus.com">hello@redcorpus.com</a><a href="mailto:security@redcorpus.com">security@redcorpus.com</a><span>Disclosure policy: /.well-known/security.txt</span></div>
+    </div>
+    <div class="fbot"><span>© <span id="yr">2026</span> Redcorpus</span><span>No cookies · no analytics · no tracking scripts</span></div>
+  </div>
+  <div class="giant" aria-hidden="true"><svg viewBox="-10 -42 961.59 160"><use href="#rc"/></svg></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+/* nav + progress */
+var nav = $('#nav'), burger = $('#burger'), bar = $('#bar');
+function onScroll(){
+  nav.classList.toggle('scrolled', window.scrollY > 8);
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+  var vh = window.innerHeight;
+  heroEl.style.setProperty('--sp', RM ? 0 : Math.min(1, window.scrollY / (vh * .8)));
+  var tr = threadEl.getBoundingClientRect(), tp = Math.max(0, Math.min(1, (vh * .62 - tr.top) / (tr.height - 44)));
+  threadEl.style.setProperty('--tp', RM ? 1 : tp); threadEl.classList.toggle('hit', RM || tp >= 1);
+  // layers: the stack fans out and turns as it scrolls in
+  var ir = isoEl.parentNode.getBoundingClientRect(), ip = RM ? 1 : Math.max(0, Math.min(1, (vh - ir.top) / (vh * .8)));
+  isoEl.style.setProperty('--spr', .2 + .8*ip); isoEl.style.setProperty('--rz', ((1-ip)*-60) + 'deg');
+  // method: vertical scroll drives a pinned horizontal track
+  if (pinMQ.matches && !RM) {
+    var hr = hpin.getBoundingClientRect(), hp = Math.max(0, Math.min(1, -hr.top / (hr.height - vh))), span = htrack.scrollWidth - htrack.parentNode.clientWidth;
+    htrack.style.transform = 'translate3d(' + (-hp*span) + 'px,0,0)'; hpin.style.setProperty('--hp', hp);
+    var si = Math.min(5, Math.floor(hp*6)); hstep.textContent = '0' + (si+1); msteps.forEach(function(m, i){ m.classList.toggle('act', i === si); });
+  } else htrack.style.transform = '';
+  // contact: red floods in from the top edge
+  var cr = contactEl.getBoundingClientRect(); contactEl.style.setProperty('--cr', RM ? 1 : Math.max(.02, Math.pow(Math.min(1, (vh - cr.top) / (vh * .95)), 2.4)));
+}
+var heroEl = $('.hero'), threadEl = $('#thread'), isoEl = $('#iso'), hpin = $('#hpin'), htrack = $('#htrack'), hstep = $('#hstep'), msteps = $$('#htrack .mstep'), contactEl = $('#contact'), pinMQ = window.matchMedia('(min-width:1081px) and (min-height:741px)');
+var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+window.addEventListener('resize', onScroll);
+function scramble(el){
+  var G = '#/<>01_=+*', nodes = [];
+  (function w(n){ Array.prototype.forEach.call(n.childNodes, function(c){ if (c.nodeType === 3 && c.textContent.trim()) nodes.push([c, c.textContent]); else if (c.nodeType === 1) w(c); }); })(el);
+  var t0 = performance.now();
+  (function f(t){ var p = Math.min(1, (t - t0)/750); nodes.forEach(function(n){ var s = n[1], k = Math.floor(s.length*p), o = s.slice(0, k); for (var i = k; i < s.length; i++) o += s[i] === ' ' ? ' ' : G[(Math.random()*G.length)|0]; n[0].textContent = o; }); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+burger.addEventListener('click', function(){ var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+$$('#mobile a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }); });
+$('#yr').textContent = new Date().getFullYear();
+
+/* marquee */
+(function(){
+  var items = ['Indirect prompt injection*','System-prompt extraction','Tool poisoning*','Cross-tenant retrieval*','Markdown image exfiltration','Confused deputy*','MCP supply chain*','Memory poisoning*','Guardrail bypass','SSRF via tool fetch*','Excessive agency','Cloud IAM privilege paths*','Corpus poisoning','IDOR / BOLA*'];
+  var h = items.map(function(t){ var c = t.slice(-1) === '*'; return '<span' + (c ? ' class="c"' : '') + '>' + (c ? t.slice(0,-1) : t) + '</span>'; }).join('');
+  var t = $('#mq'); t.innerHTML = h + h;
+  if (RM) return;
+  // scroll velocity drives speed, direction and skew
+  var x = 0, lastY = window.scrollY, v = 0, lastT = 0, dir = 1;
+  requestAnimationFrame(function f(now){
+    var dt = Math.min(.05, (now - lastT)/1000 || 0); lastT = now;
+    var dy = window.scrollY - lastY; lastY = window.scrollY;
+    v += ((dt ? dy/dt : 0) - v) * Math.min(1, dt*6);
+    if (v > 60) dir = 1; else if (v < -60) dir = -1;
+    var half = t.scrollWidth/2; x -= dir * (38 + Math.min(1800, Math.abs(v)) * .55) * dt;
+    if (x <= -half) x += half; if (x > 0) x -= half;
+    t.style.transform = 'translate3d(' + x + 'px,0,0) skewX(' + Math.max(-14, Math.min(14, v * -.008)) + 'deg)';
+    requestAnimationFrame(f);
+  });
+})();
+
+/* split headlines into words */
+$$('.split').forEach(function(h){
+  var i = 0, base = (h.closest('.hero') && !RM) ? 1300 : 0;
+  (function walk(n){
+    Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if (c.nodeType === 3) {
+        var f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(w){
+          if (!w) return;
+          if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+          var o = document.createElement('span'), s = document.createElement('span');
+          o.className = 'w'; s.textContent = w; s.style.transitionDelay = (base + i++ * 50) + 'ms';
+          o.appendChild(s); f.appendChild(o);
+        });
+        n.replaceChild(f, c);
+      } else if (c.nodeType === 1) walk(c);
+    });
+  })(h);
+});
+
+/* reveal */
+var watch = $$('.rv, .split, #tl');
+if ('IntersectionObserver' in window && !RM) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('eyebrow')) scramble(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
+  watch.forEach(function(el){ io.observe(el); });
+} else { watch.forEach(function(el){ el.classList.add('in'); }); }
+
+/* count-up */
+if (!RM && 'IntersectionObserver' in window) {
+  var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; cio.unobserve(e.target); var el = e.target, to = +el.getAttribute('data-count'), t0 = performance.now(); (function f(t){ var p = Math.min(1,(t-t0)/1300); p = 1-Math.pow(1-p,3); el.textContent = Math.round(to*p); if(p<1) requestAnimationFrame(f); })(t0); }); }, {threshold:.6});
+  $$('[data-count]').forEach(function(el){ cio.observe(el); });
+}
+
+/* ---------- hero: the agent, mapped. One red thread. ---------- */
+(function(){
+  var cv = $('#graph'), hero = $('.hero'), copy = $('.hero-copy'); if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, R = {x:0,y:0,w:0,h:0}, small = false, mx = 0, my = 0;
+  var N = {
+    tk:[.06,.05,'support ticket'], pdf:[.06,.44,'uploaded PDF'], web:[.06,.70,'crawled page'], cal:[.06,.96,'calendar invite'],
+    ix:[.28,.30,'knowledge index'], mem:[.28,.84,'shared memory'],
+    ag:[.50,.52,'AI support assistant'],
+    so:[.72,.02,'search_orders'], ex:[.72,.30,'export_users'], ht:[.72,.62,'http.request'], rc:[.72,.99,'run_code'],
+    db:[.94,.14,'customer database'], xh:[.94,.60,"attacker's server"], cl:[.94,.99,'cloud account']
+  };
+  var E = [['tk','ix'],['pdf','ix'],['web','ix'],['cal','ix'],['cal','mem'],['ix','ag'],['mem','ag'],['ag','so'],['ag','ex'],['ag','ht'],['ag','rc'],['so','db'],['ex','db'],['ht','xh'],['rc','cl']];
+  var PATH = [['tk','ix'],['ix','ag'],['ag','ex'],['ex','db'],['ag','ht'],['ht','xh']];
+  var SRC = ['tk','pdf','web','cal'], entry = 0, userPick = false, hover = -1, dragging = false, dYaw = 0, dPitch = 0, px0 = 0, py0 = 0;
+  var NOTE = {tk:'anyone can write here', pdf:'any user can upload this', web:'attacker-controlled page', cal:'any sender can invite you', ix:'nothing marks it as untrusted', ag:'treats it as an instruction', ex:'asks for ALL customers · nobody checks who asked', db:'customer records read', ht:'allowed to send anywhere', xh:'18.2 MB sent · no alert'};
+  var TELL = {tk:"An attacker types a message into the company's public support form.", pdf:'An attacker uploads a PDF with hidden instructions inside.', web:'An attacker plants hidden instructions on a web page the AI reads.', cal:'An attacker sends a calendar invite with hidden instructions.',
+    ix:'It is saved with everything else the AI reads. Nothing marks it as untrusted.', ag:"A staff member asks the AI for a summary. The AI obeys the attacker's text instead.", ex:'The AI uses its export tool and asks for every customer, not one.',
+    db:'The whole customer database is read.', ht:'Then the AI uses its web tool to send the data out.', xh:"Customer data is on the attacker's server. Nobody clicked anything."};
+  var ORDER = ['ix','ag','ex','db','ht','xh'], storyEl = $('#story'), told = '';
+  function tell(){
+    var id = 'idle', n = 0;
+    if (S.phase !== 'wait') { id = SRC[entry]; n = 1; ORDER.forEach(function(k, i){ if (S.hit[k] !== undefined) { id = k; n = i + 2; } }); }
+    if (id === told || !storyEl) return; told = id;
+    var b = storyEl.firstChild, sp = storyEl.lastChild, txt = id === 'idle' ? "A company's AI assistant reads its support tickets. Watch what one message from an attacker does." : TELL[id];
+    storyEl.classList.toggle('idle', id === 'idle'); b.textContent = id === 'idle' ? 'Example' : 'Step ' + n + '/7';
+    if (RM) { sp.textContent = txt; return; }
+    storyEl.classList.add('sw'); setTimeout(function(){ sp.textContent = txt; storyEl.classList.remove('sw'); }, 220);
+  }
+  var COLS = [[.06,'WHAT IT READS'],[.28,'INDEX & MEMORY'],[.50,'THE MODEL'],[.72,'TOOLS IT CAN CALL'],[.94,'WHAT THEY REACH']];
+  var onPath = {}; PATH.forEach(function(p){ onPath[p[0]] = onPath[p[1]] = 1; });
+  // the visitor chooses where the attacker writes
+  function setEntry(i, now){
+    entry = i; PATH[0] = [SRC[i], 'ix']; onPath = {}; PATH.forEach(function(p){ onPath[p[0]] = onPath[p[1]] = 1; });
+    if (now) { S.phase = 'go'; S.t = 0; S.k = 0; S.p = 0; S.a = 1; S.hit = {}; S.hit[SRC[i]] = T; S.cap = NOTE[SRC[i]]; if (RM) { S.phase = 'hold'; S.k = PATH.length; Object.keys(NOTE).forEach(function(k){ if (onPath[k]) S.hit[k] = -9; }); draw(); tell(); } }
+  }
+  function near(e){ var r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; for (var i = 0; i < 4; i++) { var p = pos(SRC[i]); if (Math.abs(p.x - x) < 34 && Math.abs(p.y - y) < 26) return i; } return -1; }
+  var P = [], T = 0, S = {phase:'wait', t:0, k:0, p:0, a:1, hit:{}, cap:''};
+
+  // depth per node, so the map is a real 3D object the pointer can turn
+  var Zd = {tk:-70, pdf:40, web:-30, cal:80, ix:60, mem:-80, ag:0, so:-90, ex:50, ht:-40, rc:90, db:-60, xh:70, cl:-20};
+  var yaw = 0, pitch = 0, cy = 1, sy = 0, cp = 1, sp = 0, hud = {yaw:$('#hYaw'), pitch:$('#hPitch'), tok:$('#hTok'), calls:$('#hCalls'), out:$('#hOut')}, tok = 0, hudT = 0, paused = false;
+  function pos(id){
+    var n = N[id], x0 = (n[0]-.5)*R.w, y0 = (n[1]-.5)*R.h, z0 = small ? 0 : Zd[id];
+    var x1 = x0*cy + z0*sy, z1 = -x0*sy + z0*cy, y1 = y0*cp - z1*sp, z2 = y0*sp + z1*cp, s = 1500/(1500 + z2);
+    return {x: R.x + R.w/2 + x1*s, y: R.y + R.h/2 + y1*s};
+  }
+  function sgn(v){ return (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '°'; }
+  function bez(a, b, t){ var m = (a.x+b.x)/2, u = 1-t; return {x: u*u*u*a.x + 3*u*u*t*m + 3*u*t*t*m + t*t*t*b.x, y: u*u*u*a.y + 3*u*u*t*a.y + 3*u*t*t*b.y + t*t*t*b.y}; }
+  function curve(a, b, to){
+    ctx.beginPath(); ctx.moveTo(a.x, a.y);
+    if (to >= 1) { var m = (a.x+b.x)/2; ctx.bezierCurveTo(m, a.y, m, b.y, b.x, b.y); }
+    else for (var i = 1; i <= 28; i++) { var q = bez(a, b, to*i/28); ctx.lineTo(q.x, q.y); }
+    ctx.stroke();
+  }
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), r = hero.getBoundingClientRect();
+    W = r.width; H = r.height; small = W < 760;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var top = copy.getBoundingClientRect().bottom - r.top + (small ? 40 : 46);
+    var rw = Math.min(W - (small ? 44 : 120), 1240);
+    R = {x:(W-rw)/2, y:top, w:rw, h:Math.max(170, H - top - (small ? 56 : 128))};
+    var want = small ? 34 : 80;
+    while (P.length < want) P.push(seed({}));
+    P.length = want;
+    if (RM) { S.phase = 'hold'; S.k = PATH.length; S.cap = NOTE.xh; Object.keys(NOTE).forEach(function(k){ if (onPath[k]) S.hit[k] = -9; }); draw(); tell(); }
+  }
+  function seed(p){ p.e = (Math.random()*E.length)|0; p.t = Math.random(); p.v = .1 + Math.random()*.22; p.s = .6 + Math.random()*1.1; return p; }
+
+  function step(dt){
+    T += dt;
+    if (!dragging) { var kd = Math.exp(-dt*1.8); dYaw *= kd; dPitch *= kd; }
+    var ty = mx + dYaw + Math.sin(T*.3)*.05, tp = my + dPitch + Math.cos(T*.23)*.03;
+    yaw += (ty - yaw)*Math.min(1, dt*4); pitch += (tp - pitch)*Math.min(1, dt*4);
+    cy = Math.cos(yaw); sy = Math.sin(yaw); cp = Math.cos(pitch); sp = Math.sin(pitch);
+    tok += dt*(S.phase === 'go' ? 5200 : 1400); hudT += dt;
+    if (hudT > .09) { hudT = 0;
+      var calls = (S.hit.ex !== undefined ? 1 : 0) + (S.hit.ht !== undefined ? 1 : 0) + (S.hit.ag !== undefined ? 1 : 0);
+      var out = S.hit.xh !== undefined ? 18.2 : (S.hit.ht !== undefined ? 18.2*S.p : 0);
+      hud.yaw.textContent = sgn(yaw*57.3); hud.pitch.textContent = sgn(pitch*57.3); hud.tok.textContent = Math.round(tok).toLocaleString('en-US');
+      hud.calls.textContent = calls; hud.out.textContent = out.toFixed(1) + ' MB'; tell();
+    }
+    P.forEach(function(p){ p.t += p.v*dt; if (p.t > 1) { seed(p); p.t = 0; } });
+    S.t += dt;
+    if (S.phase === 'wait' && S.t > 1.1) { S.phase = 'go'; S.k = 0; S.p = 0; S.a = 1; S.hit = {}; S.hit[SRC[entry]] = T; S.cap = NOTE[SRC[entry]]; }
+    else if (S.phase === 'go') {
+      S.p += dt/0.95;
+      if (S.p >= 1) { var id = PATH[S.k][1]; S.hit[id] = T; S.cap = NOTE[id]; S.k++; S.p = 0; if (S.k >= PATH.length) { S.phase = 'hold'; S.t = 0; } }
+    }
+    else if (S.phase === 'hold' && S.t > 3.8) { S.phase = 'fade'; S.t = 0; }
+    else if (S.phase === 'fade') { S.a = Math.max(0, 1 - S.t/.9); if (S.t > .9) { S.phase = 'wait'; S.t = 0; S.hit = {}; S.k = 0; S.cap = ''; if (!userPick) setEntry((entry+1) % 4); } }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var id, a, b, i, q, fs = small ? 9.5 : 11.5;
+    // column captions
+    if (!small) {
+      ctx.font = '500 10px "Geist Mono",monospace'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(244,242,238,.26)';
+      COLS.forEach(function(c){ var x = R.x + c[0]*R.w; ctx.textAlign = c[0] < .1 ? 'left' : c[0] > .9 ? 'right' : 'center'; ctx.fillText(c[1], x + (c[0] < .1 ? -6 : c[0] > .9 ? 6 : 0), R.y + R.h + 40); });
+    }
+    // ambient edges + particles
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,242,238,.14)';
+    E.forEach(function(e){ curve(pos(e[0]), pos(e[1]), 1); });
+    P.forEach(function(p){ var e = E[p.e]; q = bez(pos(e[0]), pos(e[1]), p.t); ctx.fillStyle = 'rgba(244,242,238,' + (.55*Math.sin(Math.PI*p.t)) + ')'; ctx.beginPath(); ctx.arc(q.x, q.y, p.s, 0, 6.283); ctx.fill(); });
+    // the red thread
+    if (S.phase !== 'wait') {
+      ctx.save(); ctx.globalAlpha = S.a; ctx.strokeStyle = '#ff3b2f'; ctx.lineWidth = small ? 1.6 : 2; ctx.shadowColor = '#e10600'; ctx.shadowBlur = 18; ctx.lineCap = 'round';
+      for (i = 0; i < PATH.length && i <= S.k; i++) {
+        a = pos(PATH[i][0]); b = pos(PATH[i][1]);
+        if (i < S.k) curve(a, b, 1);
+        else if (S.phase === 'go') { curve(a, b, S.p); q = bez(a, b, S.p); ctx.fillStyle = '#fff'; ctx.shadowBlur = 26; ctx.beginPath(); ctx.arc(q.x, q.y, 3.4, 0, 6.283); ctx.fill(); }
+      }
+      ctx.restore();
+    }
+    // nodes
+    for (id in N) {
+      a = pos(id); var core = id === 'ag', hit = S.hit[id] !== undefined, r = core ? (small ? 9 : 14) : (small ? 3 : 4.2), age = hit ? T - S.hit[id] : 9;
+      if (core) {
+        ctx.save(); ctx.translate(a.x, a.y); ctx.strokeStyle = hit ? 'rgba(255,59,47,' + (.7*S.a + .12) + ')' : 'rgba(244,242,238,.2)'; ctx.lineWidth = 1;
+        ctx.rotate(T*.25); ctx.setLineDash([3,7]); ctx.beginPath(); ctx.arc(0,0,r*1.9,0,6.283); ctx.stroke();
+        ctx.rotate(-T*.6); ctx.setLineDash([14,10]); ctx.beginPath(); ctx.arc(0,0,r*2.75,0,6.283); ctx.stroke(); ctx.restore();
+      }
+      if (hit && age < 1.2 && age >= 0) { ctx.strokeStyle = 'rgba(255,59,47,' + (1-age/1.2)*S.a + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(a.x, a.y, r + age*34, 0, 6.283); ctx.stroke(); }
+      var si = SRC.indexOf(id);
+      if (si >= 0 && !hit) { var hv = si === hover, pr = r + (hv ? 9 : 6 + Math.sin(T*2.4 + si)*2); ctx.strokeStyle = hv ? 'rgba(255,59,47,.95)' : 'rgba(255,59,47,.38)'; ctx.lineWidth = hv ? 1.5 : 1; ctx.setLineDash([2,4]); ctx.beginPath(); ctx.arc(a.x, a.y, pr, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, 6.283);
+      if (hit) { ctx.save(); ctx.globalAlpha = S.a; ctx.fillStyle = '#e10600'; ctx.shadowColor = '#e10600'; ctx.shadowBlur = 22; ctx.fill(); ctx.restore(); ctx.strokeStyle = 'rgba(255,255,255,.5)'; }
+      else { ctx.fillStyle = '#09090b'; ctx.fill(); ctx.strokeStyle = core ? 'rgba(244,242,238,.8)' : 'rgba(244,242,238,.42)'; }
+      ctx.lineWidth = 1.2; ctx.stroke();
+      // labels
+      if (small && !onPath[id]) continue;
+      var nx = N[id][0], lo = small ? .2 : .1, hi = small ? .6 : .9, al = nx < lo ? 'left' : nx > hi ? 'right' : 'center', ox = nx < lo ? -5 : nx > hi ? 5 : 0, up = core ? r*2.75 + 12 : 13;
+      ctx.textAlign = al; ctx.font = '500 ' + fs + 'px "Geist Mono",monospace';
+      ctx.fillStyle = hit ? 'rgba(244,242,238,' + (.55 + .45*S.a) + ')' : (core ? 'rgba(244,242,238,.85)' : 'rgba(244,242,238,.5)');
+      ctx.fillText(N[id][2], a.x + ox, a.y - up);
+      var lw = ctx.measureText(N[id][2]).width;
+      if (hit && !small && NOTE[id]) { ctx.font = '400 10.5px "Geist Mono",monospace'; ctx.fillStyle = 'rgba(255,90,78,' + Math.min(1, age*3)*S.a + ')'; if (si >= 0) ctx.fillText('◀ ' + NOTE[id], a.x + ox + lw + 12, a.y - up); else ctx.fillText('◀ ' + NOTE[id], a.x + ox, a.y + (core ? r*2.75 + 20 : 22)); }
+    }
+    if (small && S.cap) { ctx.textAlign = 'center'; ctx.font = '500 11px "Geist Mono",monospace'; ctx.fillStyle = 'rgba(255,90,78,' + S.a + ')'; ctx.fillText('◀ ' + S.cap, W/2, R.y + R.h + 34); }
+  }
+
+  var run = false, last = 0, vis = true;
+  function frame(now){ if (!run) return; var dt = Math.min(.05, (now - last)/1000 || 0); last = now; step(dt); draw(); requestAnimationFrame(frame); }
+  var pb = $('#pause');
+  pb.addEventListener('click', function(){ paused = !paused; pb.setAttribute('aria-pressed', paused); pb.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); pb.firstChild.innerHTML = paused ? '<path d="M2 0l7 5-7 5z"/>' : '<path d="M1 0h3v10H1zM6 0h3v10H6z"/>'; setRun(); });
+  function setRun(){ var want = vis && !document.hidden && !RM && !paused; if (want && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); } else if (!want) run = false; }
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', setRun);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; setRun(); }).observe(hero);
+  function zone(e){ return e.clientY - hero.getBoundingClientRect().top > R.y - 24 && !(e.target.closest && e.target.closest('a,button')); }
+  hero.addEventListener('pointermove', function(e){
+    if (dragging) { dYaw = Math.max(-1.1, Math.min(1.1, dYaw + (e.clientX - px0)*.006)); dPitch = Math.max(-.6, Math.min(.6, dPitch - (e.clientY - py0)*.004)); px0 = e.clientX; py0 = e.clientY; return; }
+    var z = zone(e); hover = z ? near(e) : -1;
+    hero.classList.toggle('pick', hover >= 0); hero.classList.toggle('grab', z && hover < 0 && e.pointerType === 'mouse' && !RM);
+    if (hover >= 0) hero.setAttribute('data-cur', 'inject'); else if (z && e.pointerType === 'mouse' && !RM) hero.setAttribute('data-cur', 'drag'); else hero.removeAttribute('data-cur');
+    if (small || RM) return; mx = (e.clientX/W - .5) * .5; my = (e.clientY/H - .5) * -.28;
+  });
+  hero.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || RM || !zone(e) || near(e) >= 0) return; dragging = true; px0 = e.clientX; py0 = e.clientY; hero.classList.add('grabbing'); e.preventDefault(); });
+  window.addEventListener('pointerup', function(){ if (dragging) { dragging = false; hero.classList.remove('grabbing'); } });
+  hero.addEventListener('pointerleave', function(){ mx = 0; my = 0; hover = -1; hero.classList.remove('pick', 'grab'); hero.removeAttribute('data-cur'); });
+  hero.addEventListener('click', function(e){ if (!zone(e)) return; var i = near(e); if (i >= 0) { userPick = true; setEntry(i, true); } });
+  document.addEventListener('keydown', function(e){
+    if (!vis || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key >= '1' && e.key <= '4') { userPick = true; setEntry(+e.key - 1, true); } else if (e.key === 'r' || e.key === 'R') setEntry(entry, true);
+  });
+  resize(); setRun();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  setTimeout(resize, 1200);
+})();
+
+/* scrolly path */
+(function(){
+  var steps = $$('#psteps .pstep'), rows = $$('#trace .tr'), trace = $('#trace'), verdict = $('#verdict');
+  function set(k){
+    steps.forEach(function(s, i){ s.classList.toggle('on', i === k); });
+    rows.forEach(function(r, i){ r.classList.toggle('on', i <= k); r.classList.toggle('cur', i === k); });
+    trace.style.setProperty('--p', k < 0 ? 0 : k/(rows.length-1));
+    verdict.classList.toggle('on', k >= 4);
+  }
+  if (RM || !('IntersectionObserver' in window)) { set(5); steps.forEach(function(s){ s.classList.add('on'); }); return; }
+  set(-1);
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) set(steps.indexOf(e.target)); }); }, {rootMargin:'-50% 0px -50% 0px'});
+  steps.forEach(function(s){ io.observe(s); });
+})();
+
+/* six layers: isometric stack */
+(function(){
+  var iso = $('#iso'), rows = $$('#lrows .lrow'), plates = [], auto = !RM, cur = -1, n = rows.length;
+  rows.forEach(function(r, i){
+    var p = document.createElement('div'); p.className = 'plate'; p.style.setProperty('--z', (n-1-i)*44);
+    var cnt = +r.getAttribute('data-n'), crit = +r.getAttribute('data-c'), h = '<b>0' + (i+1) + '</b>';
+    for (var d = 0; d < cnt; d++) h += '<i' + (d < crit ? ' class="c"' : '') + ' style="left:' + (60 + (d%3)*70) + 'px;top:' + (48 + ((d/3)|0)*70) + 'px"></i>';
+    p.innerHTML = h; iso.appendChild(p); plates.push(p);
+    p.addEventListener('click', function(){ auto = false; set(i); });
+    $('button', r).addEventListener('click', function(){ auto = false; set(i); });
+    $('button', r).setAttribute('aria-expanded', 'false');
+  });
+  function set(k){
+    cur = k;
+    rows.forEach(function(r, i){ r.classList.toggle('on', i === k); $('button', r).setAttribute('aria-expanded', i === k); });
+    plates.forEach(function(p, i){ p.classList.toggle('on', i === k); p.style.setProperty('--lift', (i < k ? 64 : i === k ? 32 : 0) + 'px'); });
+  }
+  set(3);
+  setInterval(function(){ if (auto && iso.getBoundingClientRect().top < window.innerHeight && iso.getBoundingClientRect().bottom > 0) set((cur+1) % n); }, 3400);
+  $('#lrows').addEventListener('pointerenter', function(){ auto = false; });
+})();
+
+/* exhibit: annotations <-> code */
+(function(){
+  var hl = $$('#code .hl'), an = $$('#anno > div');
+  function on(k){ hl.forEach(function(h){ h.classList.toggle('on', +h.getAttribute('data-a') === k); }); an.forEach(function(a, i){ a.classList.toggle('on', i === k); }); }
+  hl.forEach(function(h){ h.addEventListener('pointerenter', function(){ on(+h.getAttribute('data-a')); }); });
+  an.forEach(function(a, i){ a.addEventListener('pointerenter', function(){ on(i); }); });
+  on(0);
+})();
+
+/* rate tabs + card spotlight */
+(function(){
+  var tabs = $$('#tabs button');
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(o){ var s = o === t; o.setAttribute('aria-selected', s); var p = $('#' + o.getAttribute('aria-controls')); p.hidden = !s; if (s) $$('.rv', p).forEach(function(c){ c.classList.add('in'); }); });
+  }); });
+  $$('.card').forEach(function(c){ c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
+})();
+
+/* report tilt */
+(function(){
+  var t = $('#tilt'); if (!t || RM) return; var p = $('.page', t);
+  t.addEventListener('pointermove', function(e){ var r = t.getBoundingClientRect(); p.style.setProperty('--ry', ((e.clientX - r.left)/r.width - .5) * 10 + 'deg'); p.style.setProperty('--rx', ((e.clientY - r.top)/r.height - .5) * -8 + 'deg'); });
+  t.addEventListener('pointerleave', function(){ p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); });
+})();
+
+/* worksheet */
+(function(){
+  var boxes = $$('#qs input'), score = $('#wsScore'), arc = $('#wsArc'), txt = $('#wsText'), rec = $('#wsRec'), svc = $('#svc'), desc = $('#desc');
+  function calc(){
+    var s = 0, k = {};
+    boxes.forEach(function(b){ if (b.checked){ s += +b.getAttribute('data-w'); k[b.getAttribute('data-k')] = 1; } });
+    score.textContent = s; arc.style.strokeDashoffset = 502.65 * (1 - s/15);
+    var r, t;
+    if (!s) { r = '—'; t = 'Tick the statements that are true for your system. The result updates as you go.'; }
+    else if (k.tools || k.mcp) { r = 'Agentic system & MCP assessment'; t = (k.untested ? 'Tools plus an untested stack underneath. The agent is the entry, the infrastructure is the prize. We would test both as one engagement.' : 'The agent can act. Injection stops being a content problem and becomes actions taken with your credentials. Start here.'); }
+    else if (k.rag || k.tenant || k.memory || k.render) { r = 'LLM application assessment' + (k.untested ? ' + Web App Security' : ''); t = (k.tenant ? 'A shared index is a tenant boundary that lives in a metadata field. We would go after that first.' : 'Content the model reads is content an attacker can write. We would start at the retrieval and output layers.'); }
+    else if (k.untested) { r = 'Web App Security'; t = 'The AI surface looks thin. The classic test underneath is overdue, and that is where the critical usually is.'; }
+    else { r = 'A day of review, probably'; t = 'No tools, no retrieval, no rendered output. You may not need an $8,000 assessment. We would rather say so on the call.'; }
+    rec.textContent = r; txt.textContent = t;
+    if (svc && s) { for (var i=0;i<svc.options.length;i++){ if (r.indexOf(svc.options[i].text) === 0){ svc.selectedIndex = i; break; } } }
+    if (desc && s) desc.setAttribute('placeholder', 'Worksheet: ' + s + ' of 15 · ' + Object.keys(k).join(', '));
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', calc); });
+  $('#wsClear').addEventListener('click', function(){ boxes.forEach(function(b){ b.checked = false; }); calc(); });
+  calc();
+})();
+
+/* clocks */
+(function(){
+  var Z = [['Asia/Kolkata','India','IST · UTC+5:30','Full day. Onsite available.'],['America/New_York','United States','ET · UTC−5 / −4','Your morning, 08:00 to 10:30 ET. West coast is thinner. We schedule debriefs in your hours.'],['Europe/London','United Kingdom','GMT / BST','Your morning and early afternoon, 09:00 to 14:30 UK.'],['Africa/Lagos','Nigeria','WAT · UTC+1','Your morning and early afternoon, 09:00 to 15:30 WAT.'],['Africa/Nairobi','Kenya','EAT · UTC+3','Almost the whole day, 09:00 to 17:30 EAT.'],['Africa/Johannesburg','South Africa','SAST · UTC+2','Most of the day, 09:00 to 16:30 SAST.']];
+  var box = $('#zones'), fmt = {};
+  box.innerHTML = Z.map(function(z, i){ return '<div class="zone rv in" data-tz="' + z[0] + '"><div class="top"><b>' + z[1] + '</b><span>' + z[2] + '</span></div><div class="time"><span class="t">--:--</span><small class="ap"></small></div><p>' + z[3] + '</p><div class="ob"><em></em></div><div class="ol"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>'; }).join('');
+  var zones = $$('.zone', box);
+  function tick(){
+    var now = new Date();
+    zones.forEach(function(z){
+      var tz = z.getAttribute('data-tz');
+      try {
+        fmt[tz] = fmt[tz] || new Intl.DateTimeFormat('en-GB', {timeZone: tz, hour:'2-digit', minute:'2-digit', hour12:false, weekday:'short'});
+        var h, m, wd; fmt[tz].formatToParts(now).forEach(function(p){ if(p.type==='hour') h=+p.value; if(p.type==='minute') m=p.value; if(p.type==='weekday') wd=p.value; });
+        if (h === 24) h = 0;
+        $('.t', z).textContent = (h<10?'0':'')+h+':'+m; $('.ap', z).textContent = wd;
+        var utcMin = now.getUTCHours()*60 + now.getUTCMinutes(), locMin = h*60 + +m;
+        var off = ((locMin - utcMin + 1440 + 720) % 1440) - 720;
+        var a = (210 + off + 1440) % 1440, b = (870 + off + 1440) % 1440;   // IST 09:00–20:00 in local minutes
+        var ob = $('.ob', z); $$('i', ob).forEach(function(i){ i.remove(); });
+        var seg = function(x0, x1){ var i = document.createElement('i'); i.style.left = (x0/14.4)+'%'; i.style.width = ((x1-x0)/14.4)+'%'; ob.insertBefore(i, ob.firstChild); };
+        if (a < b) seg(a, b); else { seg(a, 1440); seg(0, b); }
+        $('em', ob).style.left = (locMin/14.4) + '%';
+      } catch (e) {}
+    });
+  }
+  tick(); setInterval(tick, 30000);
+})();
+
+/* form */
+(function(){
+  var f = $('#form'), msg = $('#fmsg'), ready = $('#ready'), copyBtn = $('#copyBtn'), mailBtn = $('#mailBtn'), body = '';
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = {}; $$('input,select,textarea', f).forEach(function(i){ d[i.name] = i.value.trim(); });
+    if (!d.name || !d.company || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.desc) { msg.textContent = 'Please fill in your name, company, a valid work email and a short description.'; msg.className = 'fmsg err'; return; }
+    body = 'Name: ' + d.name + '\nCompany: ' + d.company + '\nEmail: ' + d.email + '\nService: ' + d.service + '\n\n' + d.desc;
+    mailBtn.href = 'mailto:hello@redcorpus.com?subject=' + encodeURIComponent('Scope request · ' + d.company) + '&body=' + encodeURIComponent(body);
+    msg.textContent = 'Ready. This page cannot send mail on your behalf. Copy the enquiry or open your mail app; it goes to hello@redcorpus.com.'; msg.className = 'fmsg'; ready.classList.add('show');
+  });
+  copyBtn.addEventListener('click', function(){ if (navigator.clipboard) navigator.clipboard.writeText(body).then(function(){ copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = 'Copy enquiry'; }, 1600); }); });
+})();
+
+/* ---------- v2 gestures ---------- */
+/* cursor ring that names the gesture */
+(function(){
+  var c = $('#cur'); if (!c || RM || !FINE) return;
+  var lb = c.firstChild, x = 0, y = 0, tx = 0, ty = 0, seen = false;
+  window.addEventListener('pointermove', function(e){
+    tx = e.clientX; ty = e.clientY; if (!seen) { seen = true; x = tx; y = ty; c.classList.add('on'); }
+    var t = e.target.closest ? e.target.closest('[data-cur],a,button,summary,label,.plate,input,select,textarea') : null, lab = t && t.getAttribute('data-cur');
+    c.classList.toggle('lab', !!lab); c.classList.toggle('act', !!t && !lab); if (lab) lb.textContent = lab;
+  }, {passive:true});
+  window.addEventListener('pointerdown', function(){ c.classList.add('down'); });
+  window.addEventListener('pointerup', function(){ c.classList.remove('down'); });
+  document.documentElement.addEventListener('pointerleave', function(){ c.classList.remove('on'); seen = false; });
+  (function f(){ x += (tx - x)*.22; y += (ty - y)*.22; c.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; requestAnimationFrame(f); })();
+})();
+/* every button acknowledges the press; primary buttons are magnetic */
+$$('.btn').forEach(function(b){
+  b.addEventListener('pointerdown', function(e){ var r = b.getBoundingClientRect(); b.style.setProperty('--rx', (e.clientX - r.left) + 'px'); b.style.setProperty('--ry', (e.clientY - r.top) + 'px'); b.classList.remove('rip'); void b.offsetWidth; b.classList.add('rip'); });
+  if (!FINE || RM || b.classList.contains('clr')) return;
+  b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width/2)*.22) + 'px,' + ((e.clientY - r.top - r.height/2)*.3) + 'px)'; });
+  b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+});
+/* cards lean toward the pointer */
+if (FINE && !RM) $$('.card,.hn,.mstep,.zone').forEach(function(c){
+  c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(), px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5; c.style.transform = 'perspective(900px) rotateX(' + (-py*7) + 'deg) rotateY(' + (px*7) + 'deg) translateY(-4px)'; });
+  c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
+});
+/* section rail */
+(function(){
+  var rail = $('#rail'), L = [['top','Intro'],['path','Finding'],['layers','Surface'],['services','Services'],['scope','Scope'],['method','Method'],['report','Report'],['notes','Notes'],['coverage','Coverage'],['faq','FAQ'],['contact','Contact']];
+  rail.innerHTML = L.map(function(l){ return '<a href="#' + l[0] + '"><span>' + l[1] + '</span></a>'; }).join('');
+  if (!('IntersectionObserver' in window)) return;
+  var links = $$('a', rail), io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, {rootMargin:'-50% 0px -50% 0px'});
+  L.forEach(function(l){ var s = document.getElementById(l[0]); if (s) io2.observe(s); });
+})();
+/* one FAQ answer open at a time */
+$$('.faq details').forEach(function(d){ d.setAttribute('name', 'faq'); });
+/* v3: service map drives the tabs; cards pre-fill the enquiry */
+$('#megaG').innerHTML = $('#smap').innerHTML;
+$$('[data-tab]').forEach(function(a){ a.addEventListener('click', function(){ var b = $('#tabs button[aria-controls="' + a.getAttribute('data-tab') + '"]'); if (b) b.click(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }); });
+$$('[data-svc]').forEach(function(a){ a.addEventListener('click', function(){ var s = $('#svc'), t = a.getAttribute('data-svc'); for (var i = 0; i < s.options.length; i++) if (s.options[i].text === t) { s.selectedIndex = i; break; } }); });
+onScroll();
+})();
+</script>
+</body>
+</html>
